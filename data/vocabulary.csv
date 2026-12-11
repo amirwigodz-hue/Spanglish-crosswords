@@ -1,7 +1,7 @@
 spanish,english,crosswords
 un/una,a,
-un/una,an,
-sobre,about,
+un/una,an,20
+sobre,about,20
 sobre,on,10 12
 acción,action,
 dirección,address,17
@@ -11,13 +11,13 @@ todo,all,
 todo,every,
 también,also,12
 siempre,always,
-ambulancia,ambulance,
+ambulancia,ambulance,20
 ancla,anchor,11
 y,and,3 4 7 9
 ángel,angel,12
 enojado/a,angry,
 respuesta,answer,1 2 3 8
-himno,anthem,
+himno,anthem,20
 cualquier,any,
 manzana,apple,10 15
 arco,arch,
@@ -40,9 +40,9 @@ cerveza,beer,6
 antes,before,
 barriga,belly,
 banco,bench,
-bicicleta,bicycle,
+bicicleta,bicycle,19
 grande,big,
-grande,large,
+grande,large,19
 pájaro,bird,
 barco,boat,
 libro,book,15
@@ -50,7 +50,7 @@ jefe,boss,
 botella,bottle,
 caja,box,
 pan,bread,16
-respirar,breathe,
+respirar,breathe,18
 puente,bridge,
 hermano,brother,15
 cepillo,brush,11
@@ -61,7 +61,7 @@ torta,cake,13
 poder,can,12 15 17
 poder,to be able,
 coche,car,3 15
-clavel,carnation,
+clavel,carnation,19
 gato,cat,6
 centavo,cent,
 silla,chair,1 7
@@ -78,12 +78,12 @@ reloj,clock,15
 ropa,clothes,
 coco,coconut,
 café,coffee,6
-compañero,companion,
+compañero,companion,19
 computadora,computer,
 país,country,
 taza,cup,3 15
 baile,dance,7
-hija,daughter,
+hija,daughter,18
 día,day,
 muerte,death,
 deuda,debt,
@@ -100,7 +100,7 @@ oreja,ear,10
 tierra,earth,
 huevo,egg,6 8 10
 fin,end,5 8 15
-enemigo,enemy,
+enemigo,enemy,19
 entrada,entry,3 11
 ojo,eye,6 9
 fábrica,factory,
@@ -144,7 +144,7 @@ felicidad,happiness,16 17
 cabeza,head,
 corazón,heart,
 aquí,here,9
-historia,history,
+historia,history,18
 afición,hobby,
 casa,home,2 5
 miel,honey,4
@@ -153,7 +153,7 @@ casa,house,
 abrazo,hug,9 10
 hielo,ice,1 3 7 13 15
 idea,idea,
-imagen,image,
+imagen,image,19
 en,in,2
 en,on,
 isla,island,4
@@ -167,13 +167,13 @@ cuchillo,knife,13
 idioma,language,14
 abogado,lawyer,
 hoja,leaf,
-limón,lemon,
+limón,lemon,19
 letra,letter,
 vida,life,3 5 8 11
 luz,light,
 así,like this,
 león,lion,4 10 12
-poco,little,
+poco,little,20
 poco,few,10
 amor,love,3
 correo,mail,
@@ -185,7 +185,7 @@ carne,beef,15
 leche,milk,7
 espejo,mirror,
 momento,moment,
-dinero,money,
+dinero,money,18
 luna,moon,
 más,more,
 madre,mother,
@@ -196,20 +196,20 @@ película,movie,1
 mucho,much,
 mucho,many,
 nombre,name,
-collar,necklace,
+collar,necklace,20
 vecino,neighbor,
 nuevo,new,2 6 12
 periódico,newspaper,16
-noche,night,
+noche,night,18
 no,no,9 10 11 12
 no,not,9
 ningún,none,
 ningún,no,17
 nariz,nose,13 16
-cuaderno,notebook,
+cuaderno,notebook,18
 ahora,now,1 5 10
 enfermera,nurse,
-océano,ocean,
+océano,ocean,20
 de,of,11 12 14 15 17
 de,from,
 oficina,office,8 13
@@ -232,7 +232,7 @@ teléfono,phone,
 lugar,place,17
 plato,plate,
 policía,police,9 11 12
-cerdo,pork,
+cerdo,pork,20
 cerdo,pig,10 14
 puerto,port,
 profesor,professor,16
@@ -244,7 +244,7 @@ listo,ready,3 8
 descansar,rest,4
 arroz,rice,1 3 11
 río,river,1 13
-piedra,rock,
+piedra,rock,19
 ruta,route,15
 ensalada,salad,8
 sal,salt,13
@@ -252,7 +252,7 @@ mismo,same,
 arena,sand,13
 escuela,school,1
 mar,sea,2 6
-sombra,shadow,
+sombra,shadow,18
 hoja,sheet,
 camisa,shirt,11
 zapato,shoe,
@@ -263,10 +263,10 @@ esquí,ski,14 15
 cielo,sky,5 8
 jabón,soap,
 gaseosa,soda,13
-sofá,sofa,
+sofá,sofa,20
 tierra,soil,
 alguien,someone,9
-algo,something,
+algo,something,19
 hijo,son,16
 canción,song,4
 cuchara,spoon,1 5
@@ -280,7 +280,7 @@ cuento,tale,10
 calle,street,16
 estudiante,student,3
 azúcar,sugar,
-maleta,suitcase,
+maleta,suitcase,19
 sol,sun,1 11
 mesa,table,
 maestra,teacher,
@@ -292,7 +292,7 @@ que,that,
 que,which,
 el/la,the,11
 entonces,then,9 10 14 15
-cosa,thing,
+cosa,thing,20
 este/esta,this,
 garganta,throat,
 tiempo,time,4
@@ -304,7 +304,7 @@ preguntar,to ask,12 13
 atacar,to attack,
 ser,to be,9 13 14
 estar,to be,11
-nacer,to be born,
+nacer,to be born,18
 callar,to be quiet,
 comenzar,to begin,
 creer,to believe,9 11 16
@@ -369,10 +369,10 @@ tener,to have,
 curar,to heal,15
 ayudar,to help,11 14
 imaginar,to imagine,
-mejorar,to improve,
-indicar,to indicate,
+mejorar,to improve,19
+indicar,to indicate,19
 inventar,to invent,
-investigar,to investigate,
+investigar,to investigate,19
 saber,to know,1 4
 conocer,to know,
 durar,to last,
@@ -390,14 +390,14 @@ medir,to measure,
 mover,to move,15
 multiplicar,to multiply,
 necesitar,to need,
-observar,to observe,
+observar,to observe,20
 ocurrir,to occur,
 abrir,to open,16
 pintar,to paint,10
 pasar,to pass,
 pagar,to pay,14
 jugar,to play,10
-señalar,to point out,
+señalar,to point out,19
 proteger,to protect,
 poner,to put,9
 leer,to read,6
@@ -407,7 +407,7 @@ regresar,to return,
 correr,to run,9
 decir,to say,
 decir,tell,
-ver,to see,
+ver,to see,19
 parecer,to seem,
 vender,to sell,
 gritar,to shout,
@@ -445,13 +445,13 @@ trabajar,to work,
 escribir,to write,7
 a,at,9 14
 pueblo,town,
-juguete,toy,
+juguete,toy,18
 tren,train,2 14
 árbol,tree,
 camión,truck,
 dos,two,1 4 7 14
 tipo,type,
-paragua,umbrella,
+paragua,umbrella,20
 hasta,until,
 muy,very,
 cintura,waist,
@@ -481,8 +481,8 @@ sí,yes,11 13
 número,number,
 camarero,waiter,7
 fabricar,manufacture,10
-conejo,rabbit,
-recibir,receive,
+conejo,rabbit,18
+recibir,receive,18
 explorador,explorer,14 16
 abajo,under,
 bucear,dive,
@@ -496,7 +496,7 @@ billetera,wallet,
 joven,young,13
 aeropuerto,airport,
 esposo,husband,
-arte,art,
+arte,art,18
 nunca,never,8
 compartir,share,
 ella,she,2 4
@@ -506,13 +506,13 @@ maíz,corn,
 gigante,giant,8
 temprano,early,3 6 10
 brazo,arm,
-situación,situation,
+situación,situation,20
 ley,law,14
 edad,age,
 almuerzo,lunch,
 arriba,up,2 4 8 9 11 13 14 15
 copiar,copy,
-fila,row,
+fila,row,18
 mojado,wet,11
 si,if,7 10
 él,he,4 6 8 10 11 13
@@ -634,28 +634,28 @@ oveja,sheep,
 cabra,goat,
 tigre,tiger,
 mono,monkey,
-elefante,elephant,
+elefante,elephant,19
 serpiente,snake,
 abeja,bee,
 mariposa,butterfly,
 tomate,tomato,
 papa,potato,
 zanahoria,carrot,
-fresa,strawberry,
+fresa,strawberry,18
 galleta,cookie,
 mantequilla,butter,
 sopa,soup,
 helado,ice cream,
 pimienta,pepper,
 jamón,ham,
-sandía,watermelon,
+sandía,watermelon,20
 chocolate,chocolate,17
-abuelo,grandfather,
-abuela,grandmother,
+abuelo,grandfather,20
+abuela,grandmother,18
 tío,uncle,
-primo,cousin,
+primo,cousin,20
 esposa,wife,
-nieto,grandson,
+nieto,grandson,18
 estrella,star,
 nube,cloud,
 lago,lake,
@@ -677,7 +677,7 @@ espalda,back,
 cuello,neck,
 labio,lip,17
 lámpara,lamp,
-alfombra,rug,
+alfombra,rug,18
 cortina,curtain,
 escoba,broom,
 sartén,frying pan,17
