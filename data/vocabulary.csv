@@ -11,7 +11,7 @@ todo,all,
 todo,every,
 también,also,12
 siempre,always,
-ambulancia,ambulance,20
+ambulancia,ambulance,20 21
 ancla,anchor,11
 y,and,3 4 7 9
 ángel,angel,12
@@ -22,7 +22,7 @@ cualquier,any,
 manzana,apple,10 15
 arco,arch,
 ejército,army,
-comió,ate,12 13 17
+comió,ate,12 13 17 22
 mochila,backpack,
 panadero,baker,
 pelota,ball,
@@ -56,7 +56,7 @@ hermano,brother,15
 cepillo,brush,11
 autobús,bus,13
 ocupado,busy,10
-pero,but,11 15
+pero,but,11 15 23
 torta,cake,13
 poder,can,12 15 17
 poder,to be able,
@@ -78,12 +78,12 @@ reloj,clock,15
 ropa,clothes,
 coco,coconut,
 café,coffee,6
-compañero,companion,19
+compañero,companion,19 24
 computadora,computer,
 país,country,
-taza,cup,3 15
+taza,cup,3 15 24
 baile,dance,7
-hija,daughter,18
+hija,daughter,18 23
 día,day,
 muerte,death,
 deuda,debt,
@@ -110,24 +110,24 @@ campo,field,
 película,film,12
 dedo,finger,
 fuego,fire,1 7
-primero,first,
-pescado,fish,10
+primero,first,21
+pescado,fish,10 22
 piso,floor,
 flor,flower,9
 comida,food,4
 pie,foot,
 por,for,5
-por,by,9
+por,by,9 23 24
 para,for,
-para,to,9 12
+para,to,9 12 24
 bosque,forest,6
 tenedor,fork,2
 forma,form,
 forma,way,
 falta,foul,
 cuadro,frame,
-cuadro,painting,17
-amigo,friend,3 8
+cuadro,painting,17 21
+amigo,friend,3 8 23
 amiga,friend,
 desde,from,
 desde,since,
@@ -138,23 +138,23 @@ bueno,good,
 uva,grape,
 pelo,hair,7
 corredor,hallway,
-pasillo,corridor,12
+pasillo,corridor,12 22
 mano,hand,
 felicidad,happiness,16 17
-cabeza,head,
+cabeza,head,23
 corazón,heart,
 aquí,here,9
-historia,history,18
+historia,history,18 22
 afición,hobby,
 casa,home,2 5
 miel,honey,4
 hora,hour,12
 casa,house,
 abrazo,hug,9 10
-hielo,ice,1 3 7 13 15
+hielo,ice,1 3 7 13 15 21
 idea,idea,
 imagen,image,19
-en,in,2
+en,in,2 23 24
 en,on,
 isla,island,4
 cárcel,jail,10
@@ -164,7 +164,7 @@ llave,key,1 4
 beso,kiss,2
 cocina,kitchen,
 cuchillo,knife,13
-idioma,language,14
+idioma,language,14 22 23
 abogado,lawyer,
 hoja,leaf,
 limón,lemon,19
@@ -178,7 +178,7 @@ poco,few,10
 amor,love,3
 correo,mail,
 hombre,man,
-mercado,market,17
+mercado,market,17 24
 casarse,marry,
 carne,meat,
 carne,beef,15
@@ -188,7 +188,7 @@ momento,moment,
 dinero,money,18
 luna,moon,
 más,more,
-madre,mother,
+madre,mother,22
 montaña,mountain,
 boca,mouth,2
 movimiento,movement,
@@ -202,20 +202,20 @@ nuevo,new,2 6 12
 periódico,newspaper,16
 noche,night,18
 no,no,9 10 11 12
-no,not,9
-ningún,none,
-ningún,no,17
+no,not,9 22 23
+ningún,none,24
+ningún,no,17 22 23
 nariz,nose,13 16
 cuaderno,notebook,18
 ahora,now,1 5 10
 enfermera,nurse,
-océano,ocean,20
-de,of,11 12 14 15 17
+océano,ocean,20 24
+de,of,11 12 14 15 17 22 23
 de,from,
 oficina,office,8 13
 cebolla,onion,3 5 6 7
 sólo,only,12
-o,or,3 9 12 15 16
+o,or,3 9 12 15 16 21
 naranja,orange,8
 otro,other,9
 pantalón,pants,
@@ -235,12 +235,12 @@ policía,police,9 11 12
 cerdo,pork,20
 cerdo,pig,10 14
 puerto,port,
-profesor,professor,16
+profesor,professor,16 23
 carrera,race,10 14
 carrera,career,
 lluvia,rain,1 8
 crudo,raw,9 12 16
-listo,ready,3 8
+listo,ready,3 8 24
 descansar,rest,4
 arroz,rice,1 3 11
 río,river,1 13
@@ -283,14 +283,14 @@ azúcar,sugar,
 maleta,suitcase,19
 sol,sun,1 11
 mesa,table,
-maestra,teacher,
+maestra,teacher,22
 maestro,teacher,
 lágrima,tear,
 ese/esa,that,16
 aquel,that,14
 que,that,
 que,which,
-el/la,the,11
+el/la,the,11 21 22 23
 entonces,then,9 10 14 15
 cosa,thing,20
 este/esta,this,
@@ -303,7 +303,7 @@ llegar,to arrive,7
 preguntar,to ask,12 13
 atacar,to attack,
 ser,to be,9 13 14
-estar,to be,11
+estar,to be,11 22
 nacer,to be born,18
 callar,to be quiet,
 comenzar,to begin,
@@ -311,7 +311,7 @@ creer,to believe,9 11 16
 romper,to break,11
 construir,to build,
 comprar,to buy,2 3 6
-calcular,to calculate,
+calcular,to calculate,21
 llamar,to call,
 cambiar,to change,9
 limpiar,to clean,4
@@ -319,30 +319,30 @@ cerrar,to close,
 venir,to come,
 competir,to compete,
 completar,to complete,
-continuar,to continue,
+continuar,to continue,24
 cocinar,to cook,7
 costar,to cost,
 contar,to count,14
 crear,to create,
 llorar,to cry,
-cortar,to cut,15
+cortar,to cut,15 21
 bailar,to dance,
 defender,to defend,
 destruir,to destroy,
 morir,to die,14
 descubrir,to discover,17
 dividir,to divide,
-hacer,to do,8 13 14
+hacer,to do,8 13 14 23
 hacer,make,
 dibujar,to draw,
 soñar,to dream,
 beber,to drink,9
 comer,to eat,3 6 7 8 14
-terminar,to end,
+terminar,to end,22
 entrar,to enter,12 17
 borrar,to erase,4
 existir,to exist,
-salir,to exit,
+salir,to exit,21
 explicar,to explain,7
 fallar,to fail,
 caer,to fall,
@@ -367,7 +367,7 @@ odiar,to hate,
 haber,to have,
 tener,to have,
 curar,to heal,15
-ayudar,to help,11 14
+ayudar,to help,11 14 21
 imaginar,to imagine,
 mejorar,to improve,19
 indicar,to indicate,19
@@ -423,7 +423,7 @@ parar,to stop,7
 estudiar,to study,
 restar,to subtract,15
 tomar,to take,4
-cuidar,to take care,
+cuidar,to take care,21
 enseñar,to teach,
 pensar,to think,
 tocar,to touch,1
@@ -431,19 +431,19 @@ viajar,to travel,3
 intentar,to try,
 probar,to try,
 probar,test,
-entender,to understand,4
-usar,to use,4 11
+entender,to understand,4 24
+usar,to use,4 11 22
 esperar,to wait,5
 esperar,hope,
 despertar,to wake up,14
 caminar,to walk,
-querer,to want,
+querer,to want,23
 lavar,to wash,
 pesar,to weigh,
 ganar,to win,13
 trabajar,to work,
 escribir,to write,7
-a,at,9 14
+a,at,9 14 22 24
 pueblo,town,
 juguete,toy,18
 tren,train,2 14
@@ -470,7 +470,7 @@ vino,wine,1 5 8
 invierno,winter,
 bruja,witch,
 con,with,12 14
-sin,without,
+sin,without,21
 lobo,wolf,
 mujer,woman,1
 palabra,word,
@@ -480,7 +480,7 @@ año,year,
 sí,yes,11 13
 número,number,
 camarero,waiter,7
-fabricar,manufacture,10
+fabricar,manufacture,10 24
 conejo,rabbit,18
 recibir,receive,18
 explorador,explorer,14 16
@@ -488,7 +488,7 @@ abajo,under,
 bucear,dive,
 cerebro,brain,7
 artículo,item,
-selva tropical,rainforest,
+selva tropical,rainforest,21
 venganza,revenge,15
 fe,belief,
 mejor,better,4 14
@@ -496,7 +496,7 @@ billetera,wallet,
 joven,young,13
 aeropuerto,airport,
 esposo,husband,
-arte,art,18
+arte,art,18 23
 nunca,never,8
 compartir,share,
 ella,she,2 4
@@ -506,7 +506,7 @@ maíz,corn,
 gigante,giant,8
 temprano,early,3 6 10
 brazo,arm,
-situación,situation,20
+situación,situation,20 23
 ley,law,14
 edad,age,
 almuerzo,lunch,
@@ -515,10 +515,10 @@ copiar,copy,
 fila,row,18
 mojado,wet,11
 si,if,7 10
-él,he,4 6 8 10 11 13
+él,he,4 6 8 10 11 13 21 24
 plata,silver,3
 tortuga,turtle,3 10 11
-pepino,cucumber,3 6
+pepino,cucumber,3 6 21
 joyas,jewelry,3
 sano,healthy,3
 animales,animals,3
@@ -528,7 +528,7 @@ fecha,date,3
 avenida,avenue,3
 amarillo,yellow,3
 diez,ten,3
-tú,you,3 11
+tú,you,3 11 23
 gratis,free,1 3 4
 por favor,please,3
 adulto,adult,3
@@ -551,14 +551,14 @@ lección,lesson,5
 cigarro,cigar,5
 aceituna,olive,5
 vista,view,5 9 17
-educación,education,5
+educación,education,5 21 24
 suerte,luck,5
 actualizar,update,5
 dolor,pain,5
 niño,kid,2 5
 inglés,english,5 8
 almohada,pillow,5
-a,to,1 5 13 17
+a,to,1 5 13 17 21
 sabor,flavor,5
 bolígrafo,pen,5
 once,eleven,5
@@ -595,19 +595,19 @@ pastel,pastry,8
 bolsa,bag,8
 verde,green,8 11
 semana,week,8
-derecha,right,8 9
+derecha,right,8 9 24
 salida,exit,8
 medio,half,2 8
 alemán,german,8 13
-salud,health,8
-volar,fly,8
+salud,health,8 21
+volar,fly,8 23
 harina,flour,8 15
-relajar,relax,8
+relajar,relax,8 22
 ocho,eight,2 15
 vuelo,flight,2
-nada,nothing,2
+nada,nothing,2 24
 fin de semana,weekend,2
-increíble,amazing,2
+increíble,amazing,2 23
 de miedo,scary,2
 rico,tasty,1 2
 sonrisa,smile,1
@@ -634,7 +634,7 @@ oveja,sheep,
 cabra,goat,
 tigre,tiger,
 mono,monkey,
-elefante,elephant,19
+elefante,elephant,19 22
 serpiente,snake,
 abeja,bee,
 mariposa,butterfly,
@@ -645,13 +645,13 @@ fresa,strawberry,18
 galleta,cookie,
 mantequilla,butter,
 sopa,soup,
-helado,ice cream,
+helado,ice cream,24
 pimienta,pepper,
 jamón,ham,
-sandía,watermelon,20
+sandía,watermelon,20 22
 chocolate,chocolate,17
-abuelo,grandfather,20
-abuela,grandmother,18
+abuelo,grandfather,20 22 23
+abuela,grandmother,18 23 24
 tío,uncle,
 primo,cousin,20
 esposa,wife,
@@ -676,11 +676,11 @@ diente,tooth,
 espalda,back,
 cuello,neck,
 labio,lip,17
-lámpara,lamp,
-alfombra,rug,18
+lámpara,lamp,22
+alfombra,rug,18 24
 cortina,curtain,
 escoba,broom,
-sartén,frying pan,17
+sartén,frying pan,17 23
 olla,pot,
 toalla,towel,
 nadar,to swim,
@@ -690,7 +690,7 @@ empujar,to push,
 llevar,to carry,
 preparar,to prepare,
 cenar,to have dinner,
-desayunar,to have breakfast,16 17
+desayunar,to have breakfast,16 17 21 22
 pequeño,small,
 alto,tall,
 feliz,happy,
