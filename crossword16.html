@@ -541,6 +541,50 @@
             }
         }
 
+        function isWordSolved(wordIndex) {
+            const wordObj = crosswordData.words[wordIndex];
+            for (let i = 0; i < wordObj.english.length; i++) {
+                const coords = getAnswerCellCoords(wordIndex, i);
+                if (!coords) return false;
+                const v = gridCellData[coords.row][coords.col].value;
+                if (!v || v.toUpperCase() !== wordObj.english[i].toUpperCase()) return false;
+            }
+            return true;
+        }
+
+        function getSolvedWordsThrough(row, col) {
+            return gridCellData[row][col].wordRefs
+                .map(ref => ref.wordIndex)
+                .filter(idx => isWordSolved(idx));
+        }
+
+        function advanceToNearestUnsolvedWord(fromRow, fromCol) {
+            let best = null;
+            for (let w = 0; w < crosswordData.words.length; w++) {
+                if (isWordSolved(w)) continue;
+                const wordObj = crosswordData.words[w];
+                for (let i = 0; i < wordObj.english.length; i++) {
+                    const coords = getAnswerCellCoords(w, i);
+                    if (!coords) continue;
+                    const cd = gridCellData[coords.row][coords.col];
+                    if (cd.isLocked) continue;
+                    const inputEl = gridContainer.children[coords.row * crosswordData.gridSize.cols + coords.col].querySelector('input');
+                    if (!inputEl || inputEl.disabled) continue;
+                    const dist = Math.abs(coords.row - fromRow) + Math.abs(coords.col - fromCol);
+                    const emptyBonus = cd.value === "" ? 0 : 0.5;
+                    const score = dist + emptyBonus;
+                    if (!best || score < best.score) {
+                        best = { score: score, wordIndex: w, row: coords.row, col: coords.col };
+                    }
+                }
+            }
+            if (!best) return false;
+            activeWordIndex = best.wordIndex;
+            activeDirection = crosswordData.words[best.wordIndex].direction;
+            focusCell(best.row, best.col);
+            return true;
+        }
+
         function handleInput(event) {
             const input = event.target;
             if (!input.dataset.row) return; 
@@ -557,9 +601,15 @@
             const typedChar = input.value.slice(-1).toUpperCase();
 
             if (/^[A-Z]$/.test(typedChar)) {
+                const solvedBefore = getSolvedWordsThrough(row, col);
                 input.value = typedChar;
                 gridCellData[row][col].value = typedChar;
                 updateCellStates();
+
+                const solvedAfter = getSolvedWordsThrough(row, col);
+                if (solvedAfter.some(idx => !solvedBefore.includes(idx)) && advanceToNearestUnsolvedWord(row, col)) {
+                    return;
+                }
 
                 let nextTargetCoords = null;
                 let nextTargetInput = null;
