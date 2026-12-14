@@ -238,36 +238,27 @@
         const crosswordData = {
             gridSize: { rows: 16, cols: 10 }, 
             words: [
-                { spanish: "playa", english: "beach", startRow: 0, startCol: 0, direction: "down" },
-                { spanish: "impuesto", english: "tax", startRow: 0, startCol: 2, direction: "down" },
-                { spanish: "no", english: "no", startRow: 0, startCol: 5, direction: "down" },
-                { spanish: "mostrar", english: "show", startRow: 0, startCol: 7, direction: "down" },
-                { spanish: "beber", english: "drink", startRow: 0, startCol: 9, direction: "down" },
-                { spanish: "entonces", english: "then", startRow: 1, startCol: 1, direction: "across" },
-                { spanish: "otro", english: "other", startRow: 2, startCol: 4, direction: "across" },
-                { spanish: "ojo", english: "eye", startRow: 3, startCol: 6, direction: "down" },
-                { spanish: "alguien", english: "someone", startRow: 4, startCol: 2, direction: "down" },
-                { spanish: "vista", english: "view", startRow: 4, startCol: 3, direction: "across" },
-                { spanish: "cambiar", english: "change", startRow: 5, startCol: 5, direction: "down" },
-                { spanish: "policía", english: "police", startRow: 6, startCol: 0, direction: "across" },
-                { spanish: "para", english: "to", startRow: 6, startCol: 8, direction: "down" },
-                { spanish: "a", english: "at", startRow: 7, startCol: 6, direction: "across" },
-                { spanish: "derecha", english: "right", startRow: 7, startCol: 9, direction: "down" },
-                { spanish: "crudo", english: "raw", startRow: 8, startCol: 3, direction: "across" },
-                { spanish: "o", english: "or", startRow: 8, startCol: 7, direction: "across" },
-                { spanish: "no", english: "not", startRow: 9, startCol: 0, direction: "across" },
-                { spanish: "aquí", english: "here", startRow: 9, startCol: 7, direction: "down" },
-                { spanish: "por", english: "by", startRow: 10, startCol: 1, direction: "down" },
-                { spanish: "izquierda", english: "left", startRow: 10, startCol: 3, direction: "down" },
-                { spanish: "abrazo", english: "hug", startRow: 10, startCol: 6, direction: "across" },
-                { spanish: "creer", english: "believe", startRow: 11, startCol: 0, direction: "across" },
-                { spanish: "uno", english: "one", startRow: 12, startCol: 5, direction: "down" },
-                { spanish: "correr", english: "run", startRow: 12, startCol: 8, direction: "down" },
-                { spanish: "flor", english: "flower", startRow: 13, startCol: 2, direction: "across" },
-                { spanish: "poner", english: "put", startRow: 14, startCol: 0, direction: "across" },
-                { spanish: "arriba", english: "up", startRow: 15, startCol: 0, direction: "across" },
-                { spanish: "ser", english: "be", startRow: 15, startCol: 3, direction: "across"},
-                { spanish: "y", english: "and", startRow: 15, startCol: 6, direction: "across"}
+                { spanish: "labio", english: "lip", startRow: 0, startCol: 1, direction: "down" },
+                { spanish: "sartén", english: "fryingpan", startRow: 0, startCol: 3, direction: "down" },
+                { spanish: "desayunar", english: "havebreakfast", startRow: 0, startCol: 7, direction: "down" },
+                { spanish: "rojo", english: "red", startRow: 0, startCol: 9, direction: "down" },
+                { spanish: "izquierda", english: "left", startRow: 1, startCol: 0, direction: "across" },
+                { spanish: "cuadro", english: "painting", startRow: 1, startCol: 5, direction: "down" },
+                { spanish: "lugar", english: "place", startRow: 2, startCol: 4, direction: "across" },
+                { spanish: "ciudadano", english: "citizen", startRow: 4, startCol: 1, direction: "across" },
+                { spanish: "descubrir", english: "discover", startRow: 4, startCol: 9, direction: "down" },
+                { spanish: "chocolate", english: "chocolate", startRow: 5, startCol: 1, direction: "down" },
+                { spanish: "felicidad", english: "happiness", startRow: 7, startCol: 0, direction: "across" },
+                { spanish: "poder", english: "can", startRow: 9, startCol: 0, direction: "across" },
+                { spanish: "mercado", english: "market", startRow: 9, startCol: 4, direction: "down" },
+                { spanish: "de", english: "of", startRow: 10, startCol: 5, direction: "across" },
+                { spanish: "comió", english: "ate", startRow: 11, startCol: 6, direction: "across" },
+                { spanish: "dirección", english: "address", startRow: 12, startCol: 0, direction: "across" },
+                { spanish: "uno", english: "one", startRow: 12, startCol: 8, direction: "down" },
+                { spanish: "ningún", english: "no", startRow: 13, startCol: 2, direction: "down" },
+                { spanish: "a", english: "to", startRow: 13, startCol: 6, direction: "across" },
+                { spanish: "entrar", english: "enter", startRow: 14, startCol: 0, direction: "across" },
+                { spanish: "vista", english: "view", startRow: 15, startCol: 5, direction: "across" }
             ]
         };
 
@@ -298,12 +289,11 @@
             for (let r = 0; r < crosswordData.gridSize.rows; r++) {
                 for (let c = 0; c < crosswordData.gridSize.cols; c++) {
                     const cellDiv = document.createElement("div");
-                    cellDiv.classList.add("crossword-cell");
+                    cellDiv.classList.add("crossword-cell", "black");
                     cellDiv.dataset.row = r;
                     cellDiv.dataset.col = c;
-                    cellDiv.classList.add("black"); 
-
                     gridContainer.appendChild(cellDiv);
+                    
                     gridCellData[r][c] = {
                         type: 'black', 
                         value: '',     
@@ -667,15 +657,13 @@
             const input = event.target;
             const parentCell = input.closest('.crossword-cell.answer-cell');
 
-            if (!input || !parentCell) { 
-                return;
-            }
+            if (!input || !parentCell) return;
 
             const row = parseInt(input.dataset.row);
             const col = parseInt(input.dataset.col);
 
             if (gridCellData[row][col].isLocked) {
-                event.preventDefault(); 
+                event.preventDefault();
                 return;
             }
 
@@ -683,12 +671,12 @@
             let deltaCol = 0;
 
             if (event.key === "Backspace") {
-                event.preventDefault(); 
-                if (input.value !== "") { 
+                event.preventDefault();
+                if (input.value !== "") {
                     input.value = "";
                     gridCellData[row][col].value = "";
                     updateCellStates();
-                } else { 
+                } else {
                     if (activeWordIndex !== -1) {
                         const currentWord = crosswordData.words[activeWordIndex];
                         let currentLetterIndex = -1;
@@ -706,23 +694,23 @@
                                     const prevCellData = gridCellData[prevCellCoords.row][prevCellCoords.col];
                                     if (!prevCellData.isLocked) {
                                         focusCell(prevCellCoords.row, prevCellCoords.col);
-                                        return; 
+                                        return;
                                     }
                                 }
                             }
-                            activeWordIndex = -1; 
+                            activeWordIndex = -1;
                             clearHighlights();
                         } else {
                             activeWordIndex = -1;
                             clearHighlights();
                         }
                     } else {
-                        findAndFocusNextCell(row, col, 0, -1); 
+                        findAndFocusNextCell(row, col, 0, -1);
                     }
                 }
             } else if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) {
-                event.preventDefault(); 
-                activeWordIndex = -1; 
+                event.preventDefault();
+                activeWordIndex = -1;
                 clearHighlights();
 
                 switch (event.key) {
@@ -790,8 +778,6 @@
                 activeCell.focus();
                 targetCellDiv.classList.add("current-active-cell"); 
                 updateHighlight(activeWordIndex); 
-            } else {
-                return;
             }
         }
 
@@ -925,7 +911,7 @@
         <a href="crossword8.html" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-indigo-600 bg-white hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-300">
             ← Previous
         </a>
-        
+
         <a href="index2.html" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-300">
             Back to Home Page
         </a>

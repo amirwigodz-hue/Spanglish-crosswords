@@ -238,33 +238,25 @@
         const crosswordData = {
             gridSize: { rows: 16, cols: 10 }, 
             words: [
-                { spanish: "río", english: "river", startRow: 0, startCol: 0, direction: "across" },
-                { spanish: "comió", english: "ate", startRow: 0, startCol: 9, direction: "down" },
-                { spanish: "joven", english: "young", startRow: 1, startCol: 0, direction: "down" },
-                { spanish: "nariz", english: "nose", startRow: 1, startCol: 4, direction: "down" },
-                { spanish: "gaseosa", english: "soda", startRow: 1, startCol: 5, direction: "across" },
-                { spanish: "ganar", english: "win", startRow: 2, startCol: 1, direction: "across" },
-                { spanish: "olvidar", english: "forget", startRow: 2, startCol: 6, direction: "down" },
-                { spanish: "iglesia", english: "church", startRow: 2, startCol: 8, direction: "down" },
-                { spanish: "ser", english: "be", startRow: 3, startCol: 2, direction: "down" },
-                { spanish: "oficina", english: "office", startRow: 3, startCol: 3, direction: "across" },
-                { spanish: "autobús", english: "bus", startRow: 4, startCol: 1, direction: "across" },
-                { spanish: "sentarse", english: "sitdown", startRow: 5, startCol: 1, direction: "down" },
-                { spanish: "sí", english: "yes", startRow: 5, startCol: 3, direction: "down" },
-                { spanish: "arriba", english: "up", startRow: 5, startCol: 7, direction: "across" },
-                { spanish: "hielo", english: "ice", startRow: 7, startCol: 0, direction: "across" },
-                { spanish: "aprender", english: "learn", startRow: 7, startCol: 5, direction: "down" },
-                { spanish: "sal", english: "salt", startRow: 8, startCol: 2, direction: "across" },
-                { spanish: "él", english: "he", startRow: 8, startCol: 7, direction: "across" },
-                { spanish: "hacer", english: "do", startRow: 9, startCol: 0, direction: "across" },
-                { spanish: "cuchillo", english: "knife", startRow: 9, startCol: 3, direction: "down" },
-                { spanish: "torta", english: "cake", startRow: 10, startCol: 9, direction: "down" },
-                { spanish: "bodega", english: "winery", startRow: 11, startCol: 0, direction: "across" },
-                { spanish: "arena", english: "sand", startRow: 11, startCol: 7, direction: "down" },
-                { spanish: "ir", english: "go", startRow: 13, startCol: 2, direction: "down" },
-                { spanish: "preguntar", english: "ask", startRow: 13, startCol: 6, direction: "across" },
-                { spanish: "alemán", english: "german", startRow: 14, startCol: 1, direction: "across" },
-                { spanish: "a", english: "to", startRow: 15, startCol: 0, direction: "across" }
+                { spanish: "hielo", english: "ice", startRow: 0, startCol: 2, direction: "down" },
+                { spanish: "ayudar", english: "help", startRow: 0, startCol: 4, direction: "down" },
+                { spanish: "a", english: "to", startRow: 0, startCol: 7, direction: "down" },
+                { spanish: "sin", english: "without", startRow: 1, startCol: 0, direction: "across" },
+                { spanish: "desayunar", english: "havebreakfast", startRow: 2, startCol: 1, direction: "down" },
+                { spanish: "o", english: "or", startRow: 2, startCol: 6, direction: "across" },
+                { spanish: "selva tropical", english: "rainforest", startRow: 2, startCol: 9, direction: "down" },
+                { spanish: "salud", english: "health", startRow: 3, startCol: 0, direction: "across" },
+                { spanish: "cuadro", english: "painting", startRow: 3, startCol: 7, direction: "down" },
+                { spanish: "pepino", english: "cucumber", startRow: 4, startCol: 3, direction: "down" },
+                { spanish: "calcular", english: "calculate", startRow: 4, startCol: 5, direction: "down" },
+                { spanish: "educación", english: "education", startRow: 6, startCol: 0, direction: "across" },
+                { spanish: "cortar", english: "cut", startRow: 8, startCol: 4, direction: "across" },
+                { spanish: "ambulancia", english: "ambulance", startRow: 10, startCol: 0, direction: "across" },
+                { spanish: "primero", english: "first", startRow: 12, startCol: 0, direction: "across" },
+                { spanish: "el/la", english: "the", startRow: 12, startCol: 8, direction: "down" },
+                { spanish: "salir", english: "exit", startRow: 13, startCol: 4, direction: "across" },
+                { spanish: "él", english: "he", startRow: 14, startCol: 7, direction: "across" },
+                { spanish: "cuidar", english: "takecare", startRow: 15, startCol: 0, direction: "across" }
             ]
         };
 
@@ -295,12 +287,11 @@
             for (let r = 0; r < crosswordData.gridSize.rows; r++) {
                 for (let c = 0; c < crosswordData.gridSize.cols; c++) {
                     const cellDiv = document.createElement("div");
-                    cellDiv.classList.add("crossword-cell");
+                    cellDiv.classList.add("crossword-cell", "black");
                     cellDiv.dataset.row = r;
                     cellDiv.dataset.col = c;
-                    cellDiv.classList.add("black"); 
-
                     gridContainer.appendChild(cellDiv);
+                    
                     gridCellData[r][c] = {
                         type: 'black', 
                         value: '',     

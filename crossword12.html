@@ -238,34 +238,22 @@
         const crosswordData = {
             gridSize: { rows: 16, cols: 10 }, 
             words: [
-                { spanish: "poder", english: "can", startRow: 0, startCol: 6, direction: "down" },
-                { spanish: "policía", english: "police", startRow: 1, startCol: 1, direction: "across" },
-                { spanish: "paz", english: "peace", startRow: 1, startCol: 8, direction: "down" },
-                { spanish: "puerta", english: "door", startRow: 2, startCol: 1, direction: "down" },
-                { spanish: "ir", english: "go", startRow: 2, startCol: 3, direction: "down" },
-                { spanish: "también", english: "also", startRow: 2, startCol: 5, direction: "down" },
-                { spanish: "perro", english: "dog", startRow: 3, startCol: 0, direction: "across" },
-                { spanish: "ángel", english: "angel", startRow: 3, startCol: 4, direction: "across" },
-                { spanish: "aceite", english: "oil", startRow: 4, startCol: 2, direction: "across" },
-                { spanish: "sobre", english: "on", startRow: 5, startCol: 0, direction: "across" },
-                { spanish: "allá", english: "there", startRow: 5, startCol: 3, direction: "down" },
-                { spanish: "película", english: "film", startRow: 5, startCol: 6, direction: "down" },
-                { spanish: "preguntar", english: "ask", startRow: 6, startCol: 0, direction: "down" },
-                { spanish: "de", english: "of", startRow: 6, startCol: 4, direction: "across" },
-                { spanish: "pasillo", english: "corridor", startRow: 6, startCol: 9, direction: "down" },
-                { spanish: "gente", english: "people", startRow: 8, startCol: 1, direction: "across" },
-                { spanish: "hora", english: "hour", startRow: 9, startCol: 2, direction: "down" },
-                { spanish: "no", english: "no", startRow: 9, startCol: 4, direction: "down" },
-                { spanish: "o", english: "or", startRow: 9, startCol: 7, direction: "across" },
-                { spanish: "cuando", english: "when", startRow: 10, startCol: 0, direction: "across" },
-                { spanish: "león", english: "lion", startRow: 10, startCol: 6, direction: "down" },
-                { spanish: "con", english: "with", startRow: 11, startCol: 0, direction: "down" },
-                { spanish: "sólo", english: "only", startRow: 11, startCol: 3, direction: "across" },
-                { spanish: "comió", english: "ate", startRow: 12, startCol: 3, direction: "down" },
-                { spanish: "crudo", english: "raw", startRow: 13, startCol: 1, direction: "across" },
-                { spanish: "para", english: "to", startRow: 13, startCol: 7, direction: "down" },
-                { spanish: "entrar", english: "enter", startRow: 14, startCol: 4, direction: "across" },
-                { spanish: "nuevo", english: "new", startRow: 15, startCol: 1, direction: "across" }
+                { spanish: "primo", english: "cousin", startRow: 0, startCol: 1, direction: "down" },
+                { spanish: "abuelo", english: "grandfather", startRow: 0, startCol: 9, direction: "down" },
+                { spanish: "himno", english: "anthem", startRow: 1, startCol: 3, direction: "down" },
+                { spanish: "cosa", english: "thing", startRow: 1, startCol: 4, direction: "across" },
+                { spanish: "un/una", english: "an", startRow: 2, startCol: 2, direction: "across" },
+                { spanish: "sandía", english: "watermelon", startRow: 2, startCol: 5, direction: "down" },
+                { spanish: "poco", english: "little", startRow: 2, startCol: 7, direction: "down" },
+                { spanish: "situación", english: "situation", startRow: 4, startCol: 0, direction: "across" },
+                { spanish: "paragua", english: "umbrella", startRow: 7, startCol: 1, direction: "across" },
+                { spanish: "observar", english: "observe", startRow: 8, startCol: 3, direction: "down" },
+                { spanish: "sobre", english: "about", startRow: 9, startCol: 1, direction: "down" },
+                { spanish: "ambulancia", english: "ambulance", startRow: 10, startCol: 0, direction: "across" },
+                { spanish: "sofá", english: "sofa", startRow: 11, startCol: 7, direction: "down" },
+                { spanish: "océano", english: "ocean", startRow: 12, startCol: 0, direction: "across" },
+                { spanish: "cerdo", english: "pork", startRow: 13, startCol: 5, direction: "across" },
+                { spanish: "collar", english: "necklace", startRow: 15, startCol: 1, direction: "across" }
             ]
         };
 
@@ -296,12 +284,11 @@
             for (let r = 0; r < crosswordData.gridSize.rows; r++) {
                 for (let c = 0; c < crosswordData.gridSize.cols; c++) {
                     const cellDiv = document.createElement("div");
-                    cellDiv.classList.add("crossword-cell");
+                    cellDiv.classList.add("crossword-cell", "black");
                     cellDiv.dataset.row = r;
                     cellDiv.dataset.col = c;
-                    cellDiv.classList.add("black"); 
-
                     gridContainer.appendChild(cellDiv);
+                    
                     gridCellData[r][c] = {
                         type: 'black', 
                         value: '',     
