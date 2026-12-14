@@ -238,42 +238,36 @@
         const crosswordData = {
             gridSize: { rows: 16, cols: 10 }, 
             words: [
-                { spanish: "sol", english: "sun", startRow: 0, startCol: 0, direction: "down" },
-                { spanish: "escuela", english: "school", startRow: 0, startCol: 2, direction: "down" },
-                { spanish: "guía", english: "guide", startRow: 0, startCol: 3, direction: "down" },
-                { spanish: "gratis", english: "free", startRow: 0, startCol: 4, direction: "across" },
-                { spanish: "ciudad", english: "city", startRow: 0, startCol: 9, direction: "down" },
-                { spanish: "vino", english: "wine", startRow: 1, startCol: 4, direction: "across" },
-                { spanish: "cultura", english: "culture", startRow: 2, startCol: 1, direction: "across" },
-                { spanish: "ajo", english: "garlic", startRow: 3, startCol: 1, direction: "down" },
-                { spanish: "tocar", english: "touch", startRow: 3, startCol: 5, direction: "down" },
-                { spanish: "respuesta", english: "answer", startRow: 3, startCol: 6, direction: "down" },
-                { spanish: "sonrisa", english: "smile", startRow: 3, startCol: 7, direction: "down" },
-                { spanish: "boleto", english: "ticket", startRow: 3, startCol: 8, direction: "down" },
-                { spanish: "dios", english: "god", startRow: 4, startCol: 0, direction: "across" },
-                { spanish: "rico", english: "tasty", startRow: 4, startCol: 4, direction: "across" },
-                { spanish: "dos", english: "two", startRow: 5, startCol: 0, direction: "down" },
-                { spanish: "película", english: "movie", startRow: 5, startCol: 4, direction: "down" },
-                { spanish: "cuchara", english: "spoon", startRow: 5, startCol: 9, direction: "down" },
-                { spanish: "música", english: "music", startRow: 6, startCol: 3, direction: "across" },
-                { spanish: "blanco", english: "white", startRow: 7, startCol: 2, direction: "down" },
-                { spanish: "fiesta", english: "party", startRow: 7, startCol: 3, direction: "down" },
-                { spanish: "silla", english: "chair", startRow: 9, startCol: 0, direction: "across" },
-                { spanish: "a", english: "to", startRow: 9, startCol: 7, direction: "across" },
-                { spanish: "fuego", english: "fire", startRow: 10, startCol: 0, direction: "across" },
-                { spanish: "abierto", english: "open", startRow: 10, startCol: 5, direction: "across" },
-                { spanish: "saber", english: "know", startRow: 11, startCol: 1, direction: "down" },
-                { spanish: "lluvia", english: "rain", startRow: 11, startCol: 5, direction: "down" },
-                { spanish: "ganar", english: "earn", startRow: 11, startCol: 8, direction: "down" },
-                { spanish: "arroz", english: "rice", startRow: 11, startCol: 9, direction: "down" },
-                { spanish: "llave", english: "key", startRow: 12, startCol: 0, direction: "across"},
-                { spanish: "río", english: "river", startRow: 12, startCol: 4, direction: "across"},
-                { spanish: "ahora", english: "now", startRow: 13, startCol: 0, direction: "across"},
-                { spanish: "aire", english: "air", startRow: 13, startCol: 4, direction: "across"},
-                { spanish: "aceite", english: "oil", startRow: 14, startCol: 0, direction: "across"},
-                { spanish: "hielo", english: "ice", startRow: 14, startCol: 4, direction: "across"},
-                { spanish: "mujer", english: "woman", startRow: 15, startCol: 0, direction: "across"},
-                { spanish: "uno", english: "one", startRow: 15, startCol: 6, direction: "across"} 
+                { spanish: "playa", english: "beach", startRow: 0, startCol: 0, direction: "down" },
+                { spanish: "impuesto", english: "tax", startRow: 0, startCol: 2, direction: "down" },
+                { spanish: "no", english: "no", startRow: 0, startCol: 5, direction: "down" },
+                { spanish: "mostrar", english: "show", startRow: 0, startCol: 7, direction: "down" },
+                { spanish: "beber", english: "drink", startRow: 0, startCol: 9, direction: "down" },
+                { spanish: "entonces", english: "then", startRow: 1, startCol: 1, direction: "across" },
+                { spanish: "otro", english: "other", startRow: 2, startCol: 4, direction: "across" },
+                { spanish: "ojo", english: "eye", startRow: 3, startCol: 6, direction: "down" },
+                { spanish: "alguien", english: "someone", startRow: 4, startCol: 2, direction: "down" },
+                { spanish: "vista", english: "view", startRow: 4, startCol: 3, direction: "across" },
+                { spanish: "cambiar", english: "change", startRow: 5, startCol: 5, direction: "down" },
+                { spanish: "policía", english: "police", startRow: 6, startCol: 0, direction: "across" },
+                { spanish: "para", english: "to", startRow: 6, startCol: 8, direction: "down" },
+                { spanish: "a", english: "at", startRow: 7, startCol: 6, direction: "across" },
+                { spanish: "derecha", english: "right", startRow: 7, startCol: 9, direction: "down" },
+                { spanish: "crudo", english: "raw", startRow: 8, startCol: 3, direction: "across" },
+                { spanish: "o", english: "or", startRow: 8, startCol: 7, direction: "across" },
+                { spanish: "no", english: "not", startRow: 9, startCol: 0, direction: "across" },
+                { spanish: "aquí", english: "here", startRow: 9, startCol: 7, direction: "down" },
+                { spanish: "por", english: "by", startRow: 10, startCol: 1, direction: "down" },
+                { spanish: "izquierda", english: "left", startRow: 10, startCol: 3, direction: "down" },
+                { spanish: "abrazo", english: "hug", startRow: 10, startCol: 6, direction: "across" },
+                { spanish: "creer", english: "believe", startRow: 11, startCol: 0, direction: "across" },
+                { spanish: "uno", english: "one", startRow: 12, startCol: 5, direction: "down" },
+                { spanish: "correr", english: "run", startRow: 12, startCol: 8, direction: "down" },
+                { spanish: "flor", english: "flower", startRow: 13, startCol: 2, direction: "across" },
+                { spanish: "poner", english: "put", startRow: 14, startCol: 0, direction: "across" },
+                { spanish: "arriba", english: "up", startRow: 15, startCol: 0, direction: "across" },
+                { spanish: "ser", english: "be", startRow: 15, startCol: 3, direction: "across"},
+                { spanish: "y", english: "and", startRow: 15, startCol: 6, direction: "across"}
             ]
         };
 
@@ -304,11 +298,12 @@
             for (let r = 0; r < crosswordData.gridSize.rows; r++) {
                 for (let c = 0; c < crosswordData.gridSize.cols; c++) {
                     const cellDiv = document.createElement("div");
-                    cellDiv.classList.add("crossword-cell", "black");
+                    cellDiv.classList.add("crossword-cell");
                     cellDiv.dataset.row = r;
                     cellDiv.dataset.col = c;
+                    cellDiv.classList.add("black"); 
+
                     gridContainer.appendChild(cellDiv);
-                    
                     gridCellData[r][c] = {
                         type: 'black', 
                         value: '',     
@@ -929,7 +924,7 @@
     <div class="mt-8 flex justify-between items-center w-full max-w-4xl mx-auto">
         <!-- Placeholder for symmetry since there's no Previous link -->
         <div class="w-[100px] hidden sm:block"></div>
-
+        
         <a href="index.html" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-300">
             Back to Home Page
         </a>

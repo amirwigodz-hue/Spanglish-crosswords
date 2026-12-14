@@ -238,43 +238,26 @@
         const crosswordData = {
             gridSize: { rows: 16, cols: 10 }, 
             words: [
-                { spanish: "NARANJA", english: "ORANGE", startRow: 0, startCol: 1, direction: "down" },
-                { spanish: "HARINA", english: "FLOUR", startRow: 0, startCol: 3, direction: "down" },
-                { spanish: "TÉ", english: "TEA", startRow: 0, startCol: 4, direction: "across" },
-                { spanish: "LLUVIA", english: "RAIN", startRow: 0, startCol: 8, direction: "down" },
-                { spanish: "PASTEL", english: "PASTRY", startRow: 0, startCol: 9, direction: "down" },
-                { spanish: "OFICINA", english: "OFFICE", startRow: 1, startCol: 0, direction: "across" },
-                { spanish: "RELAJAR", english: "RELAX", startRow: 2, startCol: 0, direction: "across" },
-                { spanish: "VINO", english: "WINE", startRow: 2, startCol: 6, direction: "down" },
-                { spanish: "ENSALADA", english: "SALAD", startRow: 2, startCol: 7, direction: "down" },
-                { spanish: "SALUD", english: "HEALTH", startRow: 3, startCol: 2, direction: "down" },
-                { spanish: "JARDÍN", english: "GARDEN", startRow: 3, startCol: 5, direction: "down" },
-                { spanish: "GIGANTE", english: "GIANT", startRow: 4, startCol: 4, direction: "across" },
-                { spanish: "ALEMÁN", english: "GERMAN", startRow: 5, startCol: 0, direction: "across" },
-                { spanish: "HACER", english: "DO", startRow: 5, startCol: 8, direction: "down" },
-                { spanish: "COMER", english: "EAT", startRow: 6, startCol: 0, direction: "across" },
-                { spanish: "LISTO", english: "READY", startRow: 6, startCol: 4, direction: "across" },
-                { spanish: "VOLAR", english: "FLY", startRow: 7, startCol: 0, direction: "across" },
-                { spanish: "BOLSA", english: "BAG", startRow: 7, startCol: 4, direction: "down" },
-                { spanish: "PERRO", english: "DOG", startRow: 7, startCol: 6, direction: "across" },
-                { spanish: "CIELO", english: "SKY", startRow: 8, startCol: 0, direction: "down" },
-                { spanish: "ARRIBA", english: "UP", startRow: 8, startCol: 1, direction: "down" },
-                { spanish: "CAMA", english: "BED", startRow: 8, startCol: 3, direction: "across" },
-                { spanish: "SEMANA", english: "WEEK", startRow: 8, startCol: 7, direction: "down" },
-                { spanish: "INGLÉS", english: "ENGLISH", startRow: 8, startCol: 8, direction: "down" },
-                { spanish: "DERECHA", english: "RIGHT", startRow: 8, startCol: 9, direction: "down" },
-                { spanish: "RESPUESTA", english: "ANSWER", startRow: 9, startCol: 3, direction: "across" },
-                { spanish: "NUNCA", english: "NEVER", startRow: 10, startCol: 2, direction: "down" },
-                { spanish: "VERDE", english: "GREEN", startRow: 10, startCol: 3, direction: "across" },
-                { spanish: "MEDIO", english: "HALF", startRow: 11, startCol: 1, direction: "down" },
-                { spanish: "VIDA", english: "LIFE", startRow: 11, startCol: 4, direction: "down" },
-                { spanish: "HUEVO", english: "EGG", startRow: 11, startCol: 6, direction: "across" },
-                { spanish: "HOLA", english: "HELLO", startRow: 12, startCol: 0, direction: "across" },
-                { spanish: "FIN", english: "END", startRow: 12, startCol: 6, direction: "down" },
-                { spanish: "SALIDA", english: "EXIT", startRow: 13, startCol: 5, direction: "across" },
-                { spanish: "ACABAR", english: "FINISH", startRow: 14, startCol: 3, direction: "across" },
-                { spanish: "AMIGO", english: "FRIEND", startRow: 15, startCol: 0, direction: "across" },
-                { spanish: "ÉL", english: "HE", startRow: 15, startCol: 7, direction: "across" }
+                { spanish: "desayunar", english: "havebreakfast", startRow: 0, startCol: 2, direction: "down" },
+                { spanish: "o", english: "or", startRow: 0, startCol: 6, direction: "down" },
+                { spanish: "almacén", english: "warehouse", startRow: 0, startCol: 8, direction: "down" },
+                { spanish: "ese/esa", english: "that", startRow: 1, startCol: 0, direction: "across" },
+                { spanish: "creer", english: "believe", startRow: 1, startCol: 5, direction: "down" },
+                { spanish: "pan", english: "bread", startRow: 2, startCol: 4, direction: "across" },
+                { spanish: "explorador", english: "explorer", startRow: 4, startCol: 1, direction: "across" },
+                { spanish: "profesor", english: "professor", startRow: 6, startCol: 0, direction: "across" },
+                { spanish: "morado", english: "purple", startRow: 7, startCol: 4, direction: "down" },
+                { spanish: "mediodía", english: "noon", startRow: 7, startCol: 6, direction: "down" },
+                { spanish: "suceder", english: "happen", startRow: 8, startCol: 0, direction: "across" },
+                { spanish: "nariz", english: "nose", startRow: 8, startCol: 9, direction: "down" },
+                { spanish: "abrir", english: "open", startRow: 9, startCol: 5, direction: "across" },
+                { spanish: "felicidad", english: "happiness", startRow: 11, startCol: 0, direction: "across" },
+                { spanish: "hijo", english: "son", startRow: 12, startCol: 1, direction: "down" },
+                { spanish: "crudo", english: "raw", startRow: 12, startCol: 3, direction: "down" },
+                { spanish: "té", english: "tea", startRow: 12, startCol: 6, direction: "down" },
+                { spanish: "uno", english: "one", startRow: 12, startCol: 8, direction: "down" },
+                { spanish: "calle", english: "street", startRow: 13, startCol: 0, direction: "across" },
+                { spanish: "periódico", english: "newspaper", startRow: 15, startCol: 0, direction: "across" }
             ]
         };
 
@@ -305,12 +288,11 @@
             for (let r = 0; r < crosswordData.gridSize.rows; r++) {
                 for (let c = 0; c < crosswordData.gridSize.cols; c++) {
                     const cellDiv = document.createElement("div");
-                    cellDiv.classList.add("crossword-cell");
+                    cellDiv.classList.add("crossword-cell", "black");
                     cellDiv.dataset.row = r;
                     cellDiv.dataset.col = c;
-                    cellDiv.classList.add("black"); 
-
                     gridContainer.appendChild(cellDiv);
+                    
                     gridCellData[r][c] = {
                         type: 'black', 
                         value: '',     

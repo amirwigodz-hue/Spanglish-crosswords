@@ -169,6 +169,7 @@
             }
         }
     </style>
+    
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8910463443717698" crossorigin="anonymous"></script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0EE9YL3GV"></script>
@@ -176,7 +177,6 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'G-V0EE9YL3GV');
     </script>
     <!-- Rotate tip: mobile portrait only, dismissible -->
@@ -200,6 +200,7 @@
         try { if (localStorage.getItem('rotateTipDismissed') === '1') document.documentElement.classList.add('rotate-tip-dismissed'); } catch (e) {}
     </script>
 </head>
+
 <body class="bg-gray-100 p-4">
     <div class="rotate-tip" role="note">
         <span>📱 Tip: Rotate your phone sideways for a better view of the puzzle.</span>
@@ -234,62 +235,45 @@
     </div>
 
     <script>
-        // Define the crossword data: grid size, and words with their clues and answer letters.
         const crosswordData = {
-            gridSize: { rows: 16, cols: 10 }, // 16 rows, 10 columns
+            gridSize: { rows: 16, cols: 10 }, 
             words: [
-                // Original words
-                { spanish: "aceituna", english: "olive", startRow: 0, startCol: 1, direction: "down" },
-                { spanish: "ahora", english: "now", startRow: 0, startCol: 2, direction: "down" },
-                { spanish: "vida", english: "life", startRow: 0, startCol: 3, direction: "across" },
-                { spanish: "bote", english: "boat", startRow: 0, startCol: 8, direction: "down" },
-                { spanish: "cebolla", english: "onion", startRow: 1, startCol: 0, direction: "across" },
-                // Words from previous update
-                { spanish: "enfermo", english: "sick", startRow: 1, startCol: 6, direction: "down" },
-                { spanish: "por", english: "by", startRow: 1, startCol: 7, direction: "across" },
-                { spanish: "lección", english: "lesson", startRow: 2, startCol: 3, direction: "across" },
-                { spanish: "educación", english: "education", startRow: 3, startCol: 3, direction: "down" },
-                { spanish: "cigarro", english: "cigar", startRow: 3, startCol: 4, direction: "across" },
-                // Newly added words
-                { spanish: "vista", english: "view", startRow: 4, startCol: 0, direction: "across" },
-                { spanish: "ciudad", english: "city", startRow: 4, startCol: 5, direction: "across" },
-                { spanish: "fin", english: "end", startRow: 5, startCol: 0, direction: "across" },
-                { spanish: "cielo", english: "sky", startRow: 5, startCol: 4, direction: "across" },
-                { spanish: "cuchara", english: "spoon", startRow: 5, startCol: 8, direction: "down" },
-                { spanish: "cama", english: "bed", startRow: 5, startCol: 9, direction: "down" },
-                { spanish: "actualizar", english: "update", startRow: 6, startCol: 2, direction: "down" },
-                // Words from current user request
-                { spanish: "niño", english: "kid", startRow: 6, startCol: 4, direction: "down" },
-                { spanish: "hola", english: "hello", startRow: 6, startCol: 6, direction: "down" },
-                { spanish: "viejo", english: "old", startRow: 6, startCol: 7, direction: "down" },
-                // New words from this update
-                { spanish: "suerte", english: "luck", startRow: 7, startCol: 0, direction: "across" },
-                { spanish: "esperar", english: "hope", startRow: 7, startCol: 5, direction: "across" },
-                { spanish: "vino", english: "wine", startRow: 8, startCol: 0, direction: "down" },
-                { spanish: "dolor", english: "pain", startRow: 8, startCol: 1, direction: "across" },
-                { spanish: "almohada", english: "pillow", startRow: 9, startCol: 5, direction: "down" },
-                // Words from the last user request (now integrated into this version)
-                { spanish: "once", english: "eleven", startRow: 9, startCol: 9, direction: "down" },
-                { spanish: "avión", english: "airplane", startRow: 10, startCol: 1, direction: "across" },
-                { spanish: "a", english: "to", startRow: 11, startCol: 1, direction: "across" },
-                // NEW WORDS ADDED FROM YOUR MOST RECENT REQUEST
-                { spanish: "dar", english: "give", startRow: 11, startCol: 4, direction: "down"},
-                { spanish: "tienda", english: "shop", startRow: 11, startCol: 7, direction: "down"},
-                { spanish: "casa", english: "home", startRow: 11, startCol: 8, direction: "down"},
-                { spanish: "inglés", english: "english", startRow: 12, startCol: 1, direction: "across"},
-                { spanish: "familia", english: "family", startRow: 13, startCol: 0, direction: "across"},
-                { spanish: "sabor", english: "flavor", startRow: 14, startCol: 0, direction: "across"},
-                { spanish: "masticar", english: "chew", startRow: 15, startCol: 1, direction: "across"},
-                { spanish: "bolígrafo", english: "pen", startRow: 15, startCol: 6, direction: "across"}
+                { spanish: "río", english: "river", startRow: 0, startCol: 0, direction: "across" },
+                { spanish: "comió", english: "ate", startRow: 0, startCol: 9, direction: "down" },
+                { spanish: "joven", english: "young", startRow: 1, startCol: 0, direction: "down" },
+                { spanish: "nariz", english: "nose", startRow: 1, startCol: 4, direction: "down" },
+                { spanish: "gaseosa", english: "soda", startRow: 1, startCol: 5, direction: "across" },
+                { spanish: "ganar", english: "win", startRow: 2, startCol: 1, direction: "across" },
+                { spanish: "olvidar", english: "forget", startRow: 2, startCol: 6, direction: "down" },
+                { spanish: "iglesia", english: "church", startRow: 2, startCol: 8, direction: "down" },
+                { spanish: "ser", english: "be", startRow: 3, startCol: 2, direction: "down" },
+                { spanish: "oficina", english: "office", startRow: 3, startCol: 3, direction: "across" },
+                { spanish: "autobús", english: "bus", startRow: 4, startCol: 1, direction: "across" },
+                { spanish: "sentarse", english: "sitdown", startRow: 5, startCol: 1, direction: "down" },
+                { spanish: "sí", english: "yes", startRow: 5, startCol: 3, direction: "down" },
+                { spanish: "arriba", english: "up", startRow: 5, startCol: 7, direction: "across" },
+                { spanish: "hielo", english: "ice", startRow: 7, startCol: 0, direction: "across" },
+                { spanish: "aprender", english: "learn", startRow: 7, startCol: 5, direction: "down" },
+                { spanish: "sal", english: "salt", startRow: 8, startCol: 2, direction: "across" },
+                { spanish: "él", english: "he", startRow: 8, startCol: 7, direction: "across" },
+                { spanish: "hacer", english: "do", startRow: 9, startCol: 0, direction: "across" },
+                { spanish: "cuchillo", english: "knife", startRow: 9, startCol: 3, direction: "down" },
+                { spanish: "torta", english: "cake", startRow: 10, startCol: 9, direction: "down" },
+                { spanish: "bodega", english: "winery", startRow: 11, startCol: 0, direction: "across" },
+                { spanish: "arena", english: "sand", startRow: 11, startCol: 7, direction: "down" },
+                { spanish: "ir", english: "go", startRow: 13, startCol: 2, direction: "down" },
+                { spanish: "preguntar", english: "ask", startRow: 13, startCol: 6, direction: "across" },
+                { spanish: "alemán", english: "german", startRow: 14, startCol: 1, direction: "across" },
+                { spanish: "a", english: "to", startRow: 15, startCol: 0, direction: "across" }
             ]
         };
 
         let gridCellData = Array(crosswordData.gridSize.rows).fill(null).map(() => Array(crosswordData.gridSize.cols).fill(null));
-        let activeCell = null;
+        let activeCell = null; 
         let activeRow = -1;
         let activeCol = -1;
-        let activeDirection = "across";
-        let activeWordIndex = -1;
+        let activeDirection = "across"; 
+        let activeWordIndex = -1; 
 
         const gridContainer = document.getElementById("crossword-grid");
         const checkButton = document.getElementById("check-button");
@@ -297,7 +281,7 @@
         const messageBox = document.getElementById("message-box");
         const messageTitle = document.getElementById("message-title");
         const messageContent = document.getElementById("message-content");
-        const messageCloseButton = document.getElementById("message-close-button");
+        const messageCloseButton = document.getElementById("message-close-button"); 
 
         document.addEventListener("DOMContentLoaded", () => {
             createGrid();
@@ -307,24 +291,25 @@
         });
 
         function createGrid() {
-            gridContainer.innerHTML = "";
+            gridContainer.innerHTML = ""; 
             for (let r = 0; r < crosswordData.gridSize.rows; r++) {
                 for (let c = 0; c < crosswordData.gridSize.cols; c++) {
                     const cellDiv = document.createElement("div");
-                    cellDiv.classList.add("crossword-cell", "black");
+                    cellDiv.classList.add("crossword-cell");
                     cellDiv.dataset.row = r;
                     cellDiv.dataset.col = c;
+                    cellDiv.classList.add("black"); 
+
                     gridContainer.appendChild(cellDiv);
-                    
                     gridCellData[r][c] = {
-                        type: 'black',
-                        value: '',
-                        answer: '',
-                        wordRefs: [],
-                        isClueStart: false,
-                        clueText: '',
-                        clueDirection: '',
-                        isLocked: false
+                        type: 'black', 
+                        value: '',     
+                        answer: '',    
+                        wordRefs: [],  
+                        isClueStart: false, 
+                        clueText: '',       
+                        clueDirection: '',  
+                        isLocked: false     
                     };
                 }
             }
@@ -338,13 +323,13 @@
                 const clueC = startCol;
                 if (clueR >= 0 && clueR < crosswordData.gridSize.rows && clueC >= 0 && clueC < crosswordData.gridSize.cols) {
                     const cellDiv = gridContainer.children[clueR * crosswordData.gridSize.cols + clueC];
-                    gridCellData[clueR][clueC].type = 'clue-only';
+                    gridCellData[clueR][clueC].type = 'clue-only'; 
                     gridCellData[clueR][clueC].isClueStart = true;
                     gridCellData[clueR][clueC].clueText = spanish.toUpperCase();
                     gridCellData[clueR][clueC].clueDirection = direction;
 
                     cellDiv.classList.remove("black");
-                    cellDiv.classList.add("clue-only-cell");
+                    cellDiv.classList.add("clue-only-cell"); 
 
                     const clueDisplayDiv = document.createElement("div");
                     clueDisplayDiv.classList.add("clue-display");
@@ -362,7 +347,7 @@
                     }
                     arrowSvg.appendChild(path);
                     clueDisplayDiv.appendChild(arrowSvg);
-                    cellDiv.appendChild(clueDisplayDiv);
+                    cellDiv.appendChild(clueDisplayDiv); 
                 }
 
                 for (let i = 0; i < english.length; i++) {
@@ -370,13 +355,14 @@
                     let answerC = startCol;
 
                     if (direction === "across") {
-                        answerC += (i + 1);
-                    } else {
-                        answerR += (i + 1);
+                        answerC += (i + 1); 
+                    } else { 
+                        answerR += (i + 1); 
                     }
 
                     if (answerR >= 0 && answerR < crosswordData.gridSize.rows && answerC >= 0 && answerC < crosswordData.gridSize.cols) {
                         const cellDiv = gridContainer.children[answerR * crosswordData.gridSize.cols + answerC];
+
                         cellDiv.classList.remove("black");
                         cellDiv.classList.add("answer-cell");
 
@@ -390,7 +376,7 @@
                             input.maxLength = "1";
                             input.dataset.row = answerR;
                             input.dataset.col = answerC;
-                            input.tabIndex = -1;
+                            input.tabIndex = -1; 
                             cellDiv.appendChild(input);
                         }
                     }
@@ -400,7 +386,7 @@
 
         function addEventListeners() {
             gridContainer.addEventListener("click", handleCellClick);
-            gridContainer.addEventListener("input", handleInput);
+            gridContainer.addEventListener("input", handleInput); 
             gridContainer.addEventListener("keydown", handleKeyDown);
             checkButton.addEventListener("click", checkAllCells);
             clearButton.addEventListener("click", clearGrid);
@@ -415,16 +401,20 @@
             const col = parseInt(target.dataset.col);
             const cellData = gridCellData[row][col];
 
-            if (cellData.isLocked) return;
+            if (cellData.isLocked) {
+                return;
+            }
 
-            clearHighlights();
+            clearHighlights(); 
 
             if (cellData.isClueStart) {
-                const clueWordRef = crosswordData.words.findIndex(word => word.startRow === row && word.startCol === col);
+                const clueWordRef = crosswordData.words.findIndex(word =>
+                    word.startRow === row && word.startCol === col
+                );
                 if (clueWordRef !== -1) {
                     activeWordIndex = clueWordRef;
                     activeDirection = crosswordData.words[activeWordIndex].direction;
-                    updateHighlight(activeWordIndex);
+                    updateHighlight(activeWordIndex); 
 
                     const wordObj = crosswordData.words[activeWordIndex];
                     let firstEditableCellCoords = null;
@@ -464,16 +454,16 @@
                     if (!foundActiveWord) {
                         let preferredWordRef = cellData.wordRefs.find(ref => crosswordData.words[ref.wordIndex].direction === activeDirection);
                         if (!preferredWordRef) {
-                            preferredWordRef = cellData.wordRefs[0];
+                            preferredWordRef = cellData.wordRefs[0]; 
                         }
-                        activeWordIndex = preferredWordRef.wordIndex;
+                        activeWordIndex = preferredWordRef.wordIndex; 
                         activeDirection = crosswordData.words[activeWordIndex].direction;
                     }
-                    updateHighlight(activeWordIndex);
+                    updateHighlight(activeWordIndex); 
                 } else {
-                    activeWordIndex = -1;
+                    activeWordIndex = -1; 
                 }
-                focusCell(row, col);
+                focusCell(row, col); 
             } else {
                 activeCell = null;
                 activeRow = -1;
@@ -489,9 +479,9 @@
             let c = word.startCol;
 
             if (word.direction === "across") {
-                c += (letterIndex + 1);
-            } else {
-                r += (letterIndex + 1);
+                c += (letterIndex + 1); 
+            } else { 
+                r += (letterIndex + 1); 
             }
 
             if (r >= 0 && r < crosswordData.gridSize.rows && c >= 0 && c < crosswordData.gridSize.cols) {
@@ -507,10 +497,12 @@
                     const cellDiv = gridContainer.children[r * crosswordData.gridSize.cols + c];
                     const inputElement = cellDiv.querySelector('input');
 
-                    if (cellData.type !== 'answer' || !inputElement) continue;
+                    if (cellData.type !== 'answer' || !inputElement) {
+                        continue; 
+                    }
 
                     let shouldBeLocked = false;
-                    let shouldBeIncorrect = false;
+                    let shouldBeIncorrect = false; 
 
                     for (const ref of cellData.wordRefs) {
                         const wordObj = crosswordData.words[ref.wordIndex];
@@ -531,7 +523,7 @@
                         }
 
                         if (currentWordIsFullyFilled && currentWordIsCorrect) {
-                            shouldBeLocked = true;
+                            shouldBeLocked = true; 
                         } else if (currentWordIsFullyFilled && !currentWordIsCorrect) {
                             shouldBeIncorrect = true;
                         }
@@ -543,14 +535,14 @@
                         inputElement.disabled = true;
                         cellData.isLocked = true;
                     } else {
-                        cellDiv.classList.remove("correct");
-                        inputElement.disabled = false;
-                        cellData.isLocked = false;
+                        cellDiv.classList.remove("correct"); 
+                        inputElement.disabled = false; 
+                        cellData.isLocked = false; 
 
                         if (shouldBeIncorrect) {
                             cellDiv.classList.add("incorrect");
                         } else {
-                            cellDiv.classList.remove("incorrect");
+                            cellDiv.classList.remove("incorrect"); 
                         }
                     }
                 }
@@ -603,7 +595,7 @@
 
         function handleInput(event) {
             const input = event.target;
-            if (!input.dataset.row) return;
+            if (!input.dataset.row) return; 
 
             const row = parseInt(input.dataset.row);
             const col = parseInt(input.dataset.col);
@@ -763,7 +755,7 @@
                 const input = cellDiv ? cellDiv.querySelector('input') : null;
 
                 if (cellData && cellData.type === "answer" && input && !input.disabled && !cellData.isLocked) {
-                    focusCell(currentRow, currentCol);
+                    focusCell(currentRow, currentCol); 
                     return;
                 }
                 attempts++;
@@ -791,8 +783,8 @@
                 activeRow = row;
                 activeCol = col;
                 activeCell.focus();
-                targetCellDiv.classList.add("current-active-cell");
-                updateHighlight(activeWordIndex);
+                targetCellDiv.classList.add("current-active-cell"); 
+                updateHighlight(activeWordIndex); 
             }
         }
 
@@ -802,7 +794,7 @@
             });
         }
 
-        function updateHighlight(wordIndexToHighlight = -1) {
+        function updateHighlight(wordIndexToHighlight = -1) { 
             document.querySelectorAll(".crossword-cell.highlight-active").forEach(cell => {
                 cell.classList.remove("highlight-active");
             });
@@ -818,7 +810,7 @@
                 for (let i = 0; i < word.english.length; i++) {
                     const coords = getAnswerCellCoords(wordIndexToHighlight, i);
                     if (coords) {
-                        const cellDiv = gridContainer.children[coords.row * crosswordData.gridSize.cols + coords.col];
+                        const cellDiv = gridContainer.children[coords.row * crosswordData.gridSize.cols + coords.col]; 
                         if (cellDiv) {
                             cellDiv.classList.add("highlight-active");
                         }
@@ -833,7 +825,7 @@
         }
 
         function checkAllCells() {
-            let allPuzzlesCorrect = true;
+            let allPuzzlesCorrect = true; 
             let totalWords = crosswordData.words.length;
             let correctWordsCount = 0;
 
@@ -846,13 +838,13 @@
 
             updateCellStates();
 
-            allPuzzlesCorrect = true;
-            correctWordsCount = 0;
+            allPuzzlesCorrect = true; 
+            correctWordsCount = 0; 
             for (let r = 0; r < crosswordData.gridSize.rows; r++) {
                 for (let c = 0; c < crosswordData.gridSize.cols; c++) {
                     const cellData = gridCellData[r][c];
                     if (cellData && cellData.type === "answer") {
-                        if (!cellData.isLocked) {
+                        if (!cellData.isLocked) { 
                             allPuzzlesCorrect = false;
                             break;
                         }
@@ -894,13 +886,13 @@
                         const input = cellDiv.querySelector('input');
                         if (input) {
                             input.value = "";
-                            input.disabled = false;
-                            cellData.value = '';
+                            input.disabled = false; 
+                            cellData.value = ''; 
                         }
                     }
                     cellDiv.classList.remove("correct", "incorrect", "highlight-active", "current-active-cell");
-                    if (cellData) {
-                        cellData.isLocked = false;
+                    if (cellData) { 
+                        cellData.isLocked = false; 
                     }
                 }
             }
@@ -921,7 +913,7 @@
             messageBox.classList.add("hidden");
         }
     </script>
-    
+
     <div class="mt-8 flex justify-between items-center w-full max-w-4xl mx-auto">
         <a href="crossword4.html" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-indigo-600 bg-white hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-300">
             ← Previous

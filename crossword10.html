@@ -238,34 +238,23 @@
         const crosswordData = {
             gridSize: { rows: 16, cols: 10 }, 
             words: [
-                { spanish: "fabricar", english: "manufacture", startRow: 0, startCol: 2, direction: "down" },
-                { spanish: "jugar", english: "play", startRow: 0, startCol: 4, direction: "down" },
-                { spanish: "entonces", english: "then", startRow: 0, startCol: 8, direction: "down" },
-                { spanish: "pintar", english: "paint", startRow: 1, startCol: 3, direction: "across" },
-                { spanish: "cárcel", english: "jail", startRow: 2, startCol: 0, direction: "across" },
-                { spanish: "cerdo", english: "pig", startRow: 2, startCol: 6, direction: "down" },
-                { spanish: "él", english: "he", startRow: 2, startCol: 7, direction: "across" },
-                { spanish: "manzana", english: "apple", startRow: 3, startCol: 3, direction: "across" },
-                { spanish: "sobre", english: "on", startRow: 3, startCol: 9, direction: "down" },
-                { spanish: "ocupado", english: "busy", startRow: 4, startCol: 0, direction: "across" },
-                { spanish: "no", english: "no", startRow: 4, startCol: 7, direction: "across" },
-                { spanish: "temprano", english: "early", startRow: 5, startCol: 4, direction: "down" },
-                { spanish: "cuando", english: "when", startRow: 5, startCol: 7, direction: "down" },
-                { spanish: "carrera", english: "race", startRow: 6, startCol: 0, direction: "across" },
-                { spanish: "poco", english: "few", startRow: 6, startCol: 9, direction: "down" },
-                { spanish: "tortuga", english: "turtle", startRow: 8, startCol: 1, direction: "across" },
-                { spanish: "uno", english: "one", startRow: 8, startCol: 8, direction: "down" },
-                { spanish: "ahora", english: "now", startRow: 9, startCol: 6, direction: "across" },
-                { spanish: "gris", english: "gray", startRow: 10, startCol: 0, direction: "across" },
-                { spanish: "león", english: "lion", startRow: 11, startCol: 0, direction: "down" },
-                { spanish: "cuento", english: "tale", startRow: 11, startCol: 4, direction: "across" },
-                { spanish: "trabajo", english: "job", startRow: 11, startCol: 9, direction: "down" },
-                { spanish: "ir", english: "go", startRow: 12, startCol: 2, direction: "across" },
-                { spanish: "si", english: "if", startRow: 12, startCol: 5, direction: "down" },
-                { spanish: "abrazo", english: "hug", startRow: 12, startCol: 7, direction: "down" },
-                { spanish: "pescado", english: "fish", startRow: 13, startCol: 3, direction: "across" },
-                { spanish: "oreja", english: "ear", startRow: 15, startCol: 1, direction: "across" },
-                { spanish: "huevo", english: "egg", startRow: 15, startCol: 5, direction: "across" }
+                { spanish: "arte", english: "art", startRow: 0, startCol: 3, direction: "down" },
+                { spanish: "sombra", english: "shadow", startRow: 1, startCol: 0, direction: "across" },
+                { spanish: "dinero", english: "money", startRow: 1, startCol: 7, direction: "down" },
+                { spanish: "noche", english: "night", startRow: 2, startCol: 1, direction: "down" },
+                { spanish: "nacer", english: "beborn", startRow: 2, startCol: 5, direction: "down" },
+                { spanish: "cuaderno", english: "notebook", startRow: 3, startCol: 0, direction: "across" },
+                { spanish: "abuela", english: "grandmother", startRow: 4, startCol: 9, direction: "down" },
+                { spanish: "fresa", english: "strawberry", startRow: 5, startCol: 3, direction: "down" },
+                { spanish: "historia", english: "history", startRow: 6, startCol: 0, direction: "across" },
+                { spanish: "hija", english: "daughter", startRow: 7, startCol: 6, direction: "down" },
+                { spanish: "nieto", english: "grandson", startRow: 8, startCol: 1, direction: "across" },
+                { spanish: "conejo", english: "rabbit", startRow: 9, startCol: 1, direction: "down" },
+                { spanish: "fila", english: "row", startRow: 10, startCol: 0, direction: "across" },
+                { spanish: "alfombra", english: "rug", startRow: 10, startCol: 4, direction: "across" },
+                { spanish: "respirar", english: "breathe", startRow: 12, startCol: 0, direction: "across" },
+                { spanish: "recibir", english: "receive", startRow: 14, startCol: 2, direction: "across" },
+                { spanish: "juguete", english: "toy", startRow: 15, startCol: 0, direction: "across" }
             ]
         };
 
@@ -296,12 +285,11 @@
             for (let r = 0; r < crosswordData.gridSize.rows; r++) {
                 for (let c = 0; c < crosswordData.gridSize.cols; c++) {
                     const cellDiv = document.createElement("div");
-                    cellDiv.classList.add("crossword-cell");
+                    cellDiv.classList.add("crossword-cell", "black");
                     cellDiv.dataset.row = r;
                     cellDiv.dataset.col = c;
-                    cellDiv.classList.add("black"); 
-
                     gridContainer.appendChild(cellDiv);
+                    
                     gridCellData[r][c] = {
                         type: 'black', 
                         value: '',     
@@ -786,8 +774,6 @@
                 activeCell.focus();
                 targetCellDiv.classList.add("current-active-cell"); 
                 updateHighlight(activeWordIndex); 
-            } else {
-                return;
             }
         }
 
