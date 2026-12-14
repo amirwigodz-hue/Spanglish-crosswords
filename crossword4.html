@@ -718,16 +718,37 @@
                 }
             } else if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) {
                 event.preventDefault();
-                activeWordIndex = -1;
-                clearHighlights();
+                moveByArrowKey(row, col, event.key);
+            }
+        }
 
-                switch (event.key) {
-                    case "ArrowUp": deltaRow = -1; activeDirection = "down"; break;
-                    case "ArrowDown": deltaRow = 1; activeDirection = "down"; break;
-                    case "ArrowLeft": deltaCol = -1; activeDirection = "across"; break;
-                    case "ArrowRight": deltaCol = 1; activeDirection = "across"; break;
+        function moveByArrowKey(row, col, key) {
+            const deltas = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+            const [dr, dc] = deltas[key];
+            const preferred = dr !== 0 ? "down" : "across";
+            const maxRows = crosswordData.gridSize.rows;
+            const maxCols = crosswordData.gridSize.cols;
+            let r = row + dr;
+            let c = col + dc;
+            while (r >= 0 && r < maxRows && c >= 0 && c < maxCols) {
+                const cd = gridCellData[r][c];
+                const cellDiv = gridContainer.children[r * maxCols + c];
+                const inputEl = cellDiv ? cellDiv.querySelector('input') : null;
+                if (cd && cd.type === "answer" && inputEl && !inputEl.disabled && !cd.isLocked) {
+                    const refs = cd.wordRefs || [];
+                    const ref = refs.find(x => crosswordData.words[x.wordIndex].direction === preferred) || refs[0];
+                    if (ref) {
+                        activeWordIndex = ref.wordIndex;
+                        activeDirection = crosswordData.words[ref.wordIndex].direction;
+                    } else {
+                        activeWordIndex = -1;
+                    }
+                    clearHighlights();
+                    focusCell(r, c);
+                    return;
                 }
-                findAndFocusNextCell(row, col, deltaRow, deltaCol);
+                r += dr;
+                c += dc;
             }
         }
 

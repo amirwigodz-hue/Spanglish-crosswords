@@ -17,6 +17,7 @@ Follow these rules whenever asked to create one or more new crossword puzzles.
 - Copy the latest existing crossword HTML file as the exact template for each new puzzle page.
 - Preserve 100% of the existing HTML structure, CSS, responsive/mobile layout, JavaScript logic (validation, auto-progression, etc.), `<head>`/analytics/AdSense tags, headers, footers, and buttons.
 - **Do NOT** refactor, restyle, rename classes, or clean up existing code.
+- Keyboard arrow navigation (`ArrowUp`/`ArrowDown`/`ArrowLeft`/`ArrowRight`, via `moveByArrowKey` in the grid's `keydown` handler) is part of the standard crossword JS behavior. It skips non-playable cells, stops at grid edges, and updates the active word/direction. Keep it intact when copying the template.
 - **ONLY update:**
   - The puzzle data object/array
   - `<title>`, meta description, and `<h1>` heading
