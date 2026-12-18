@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spanish Flashcards – Spanglish Crosswords</title>
+    <meta name="robots" content="noindex">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .fc-card { transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out; border-width: 2px; }
+        .fc-card.correct { background-color: #dcfce7; border-color: #16a34a; }
+        .fc-card.wrong { background-color: #fee2e2; border-color: #dc2626; }
+        .fc-card.skipped { background-color: #f3f4f6; border-color: #9ca3af; }
+        .fc-card.unanswered { background-color: #ffffff; border-color: #c7d2fe; }
+        .dot { width: 2rem; height: 2rem; }
+        .dot.unanswered { background: #fff; color: #4b5563; border-color: #d1d5db; }
+        .dot.correct { background: #16a34a; color: #fff; border-color: #16a34a; }
+        .dot.wrong { background: #dc2626; color: #fff; border-color: #dc2626; }
+        .dot.skipped { background: #9ca3af; color: #fff; border-color: #9ca3af; }
+        .dot.current { box-shadow: 0 0 0 3px #818cf8; }
+    </style>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8910463443717698" crossorigin="anonymous"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0EE9YL3GV"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-V0EE9YL3GV');
+    </script>
+</head>
+
+<body class="bg-gray-100 p-4">
+    <div class="container mx-auto p-6 bg-white shadow-xl rounded-xl flex flex-col items-center max-w-2xl w-full">
+        <h1 class="text-4xl font-extrabold text-gray-800 mb-2 text-center tracking-tight">Spanish Flashcards</h1>
+        <p class="text-gray-500 mb-6 text-center">Type the English translation of each Spanish word.</p>
+
+        <div id="loading" class="text-gray-500 py-10">Loading vocabulary…</div>
+        <div id="load-error" class="hidden text-red-600 py-10 text-center"></div>
+
+        <!-- Game screen -->
+        <div id="game" class="hidden w-full">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div id="position" class="text-lg font-semibold text-gray-700">Word 1 / 20</div>
+                <div class="flex gap-2 text-sm font-bold" aria-live="polite">
+                    <span class="px-3 py-1 rounded-full bg-green-100 text-green-700">✔ <span id="count-correct">0</span></span>
+                    <span class="px-3 py-1 rounded-full bg-red-100 text-red-700">✖ <span id="count-wrong">0</span></span>
+                    <span class="px-3 py-1 rounded-full bg-gray-200 text-gray-600">⏭ <span id="count-skipped">0</span></span>
+                </div>
+            </div>
+
+            <div id="dots" class="flex flex-wrap gap-1 justify-center mb-4"></div>
+
+            <div id="card" class="fc-card unanswered rounded-xl p-6 text-center">
+                <div class="text-sm uppercase tracking-wide text-gray-500 mb-2">Spanish</div>
+                <div id="spanish" class="text-4xl font-extrabold text-gray-800 mb-5 break-words"></div>
+                <input id="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+                       placeholder="Type the English translation"
+                       class="w-full max-w-sm px-4 py-3 text-lg border border-gray-300 rounded-md shadow-sm text-center focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-gray-100">
+                <div class="mt-4 flex justify-center gap-3">
+                    <button id="submit-btn" type="button" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed">Check</button>
+                    <button id="skip-btn" type="button" class="inline-flex items-center px-4 py-3 border border-gray-300 text-base font-medium rounded-md shadow-sm text-gray-700 bg-white hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed">Skip</button>
+                </div>
+                <div id="feedback" class="mt-4 min-h-[3rem] text-lg font-semibold" aria-live="polite"></div>
+            </div>
+
+            <div class="mt-6 flex justify-between items-center w-full">
+                <button id="prev-btn" type="button" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-indigo-600 bg-white hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-300 disabled:opacity-40 disabled:cursor-not-allowed">← Previous</button>
+                <button id="finish-btn" type="button" class="hidden inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-colors duration-300">Finish Session</button>
+                <button id="next-btn" type="button" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-indigo-600 bg-white hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-300 disabled:opacity-40 disabled:cursor-not-allowed">Next →</button>
+            </div>
+        </div>
+
+        <!-- Summary screen -->
+        <div id="summary" class="hidden w-full">
+            <h2 class="text-2xl font-bold text-gray-800 text-center mb-4">Session Complete</h2>
+            <div class="grid grid-cols-3 gap-3 text-center mb-6">
+                <div class="rounded-lg bg-green-100 text-green-700 p-4"><div id="sum-correct" class="text-3xl font-extrabold">0</div><div class="text-sm font-semibold">Correct</div></div>
+                <div class="rounded-lg bg-red-100 text-red-700 p-4"><div id="sum-wrong" class="text-3xl font-extrabold">0</div><div class="text-sm font-semibold">Wrong</div></div>
+                <div class="rounded-lg bg-gray-200 text-gray-600 p-4"><div id="sum-skipped" class="text-3xl font-extrabold">0</div><div class="text-sm font-semibold">Skipped</div></div>
+            </div>
+            <div id="report" class="space-y-3"></div>
+            <div class="mt-6 flex justify-between items-center">
+                <button id="back-btn" type="button" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-indigo-600 bg-white hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-300">← Review Words</button>
+                <button id="again-btn" type="button" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-300">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-8 flex justify-center items-center w-full max-w-2xl mx-auto">
+        <a href="index.html" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-300">
+            Back to Home Page
+        </a>
+    </div>
+    <!-- Global Footer -->
+    <footer class="w-full text-center py-6 mt-8 text-sm text-gray-500">
+        <p>&copy; 2026 Spanglish Crosswords. All rights reserved.</p>
+        <div class="mt-2 space-x-4">
+            <a href="about.html" class="hover:text-indigo-600 transition">About</a>
+            <a href="privacy-policy.html" class="hover:text-indigo-600 transition">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <script>
+        const CSV_URL = 'data/vocabulary.csv';
+        const SESSION_SIZE = 20;
+
+        // ---- CSV parsing -------------------------------------------------
+        // Minimal RFC-4180 parser (handles quoted cells, escaped quotes, CRLF, BOM).
+        function parseCSV(text) {
+            if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+            const rows = [];
+            let row = [], cell = '', inQuotes = false;
+            for (let i = 0; i < text.length; i++) {
+                const c = text[i];
+                if (inQuotes) {
+                    if (c === '"') {
+                        if (text[i + 1] === '"') { cell += '"'; i++; } else inQuotes = false;
+                    } else cell += c;
+                } else if (c === '"') inQuotes = true;
+                else if (c === ',') { row.push(cell); cell = ''; }
+                else if (c === '\n' || c === '\r') {
+                    if (c === '\r' && text[i + 1] === '\n') i++;
+                    row.push(cell); cell = '';
+                    rows.push(row); row = [];
+                } else cell += c;
+            }
+            if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+            return rows;
+        }
+
+        function normalize(s) {
+            return String(s).trim().replace(/\s+/g, ' ').toLowerCase();
+        }
+
+        // Builds [{spanish, answers:[...]}] grouped by Spanish word.
+        // English cells may hold several translations separated by , / ; or |.
+        function buildVocabulary(csvText) {
+            const rows = parseCSV(csvText);
+            const header = rows[0].map(h => normalize(h));
+            const si = header.indexOf('spanish'), ei = header.indexOf('english');
+            if (si < 0 || ei < 0) throw new Error('CSV must have "spanish" and "english" columns.');
+            const map = new Map();
+            for (const r of rows.slice(1)) {
+                const es = (r[si] || '').trim();
+                if (!es) continue;
+                const key = normalize(es);
+                if (!map.has(key)) map.set(key, { spanish: es, answers: [], seen: new Set() });
+                const entry = map.get(key);
+                for (const part of (r[ei] || '').split(/[,;/|]/)) {
+                    const en = part.trim().replace(/\s+/g, ' ');
+                    if (!en) continue;
+                    const n = normalize(en);
+                    if (!entry.seen.has(n)) { entry.seen.add(n); entry.answers.push(en); }
+                }
+            }
+            return [...map.values()].filter(e => e.answers.length).map(({ spanish, answers }) => ({ spanish, answers }));
+        }
+
+        function checkAnswer(typed, answers) {
+            const t = normalize(typed);
+            return t !== '' && answers.some(a => normalize(a) === t);
+        }
+
+        function pickRandom(vocab, n) {
+            const a = vocab.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a.slice(0, n);
+        }
+
+        // ---- Game state --------------------------------------------------
+        let vocabulary = [];
+        let session = [];   // [{spanish, answers, status, typed}]
+        let current = 0;
+
+        const $ = id => document.getElementById(id);
+        const el = {
+            loading: $('loading'), loadError: $('load-error'), game: $('game'), summary: $('summary'),
+            position: $('position'), cCorrect: $('count-correct'), cWrong: $('count-wrong'), cSkipped: $('count-skipped'),
+            dots: $('dots'), card: $('card'), spanish: $('spanish'), answer: $('answer'), feedback: $('feedback'),
+            submit: $('submit-btn'), skip: $('skip-btn'), prev: $('prev-btn'), next: $('next-btn'), finish: $('finish-btn'),
+            sumCorrect: $('sum-correct'), sumWrong: $('sum-wrong'), sumSkipped: $('sum-skipped'), report: $('report')
+        };
+
+        function counts() {
+            const c = { correct: 0, wrong: 0, skipped: 0, unanswered: 0 };
+            session.forEach(w => c[w.status]++);
+            return c;
+        }
+
+        function startSession() {
+            session = pickRandom(vocabulary, SESSION_SIZE).map(w => ({ ...w, status: 'unanswered', typed: '' }));
+            current = 0;
+            el.summary.classList.add('hidden');
+            el.game.classList.remove('hidden');
+            render();
+        }
+
+        function escapeHTML(s) {
+            return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function render() {
+            const w = session[current];
+            const c = counts();
+            el.position.textContent = `Word ${current + 1} / ${session.length}`;
+            el.cCorrect.textContent = c.correct;
+            el.cWrong.textContent = c.wrong;
+            el.cSkipped.textContent = c.skipped;
+
+            // word-number indicators
+            el.dots.innerHTML = '';
+            session.forEach((s, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.textContent = i + 1;
+                b.setAttribute('aria-label', `Go to word ${i + 1} (${s.status})`);
+                b.className = `dot rounded-full border text-xs font-bold ${s.status}${i === current ? ' current' : ''}`;
+                b.addEventListener('click', () => goTo(i));
+                el.dots.appendChild(b);
+            });
+
+            el.card.className = `fc-card ${w.status} rounded-xl p-6 text-center`;
+            el.spanish.textContent = w.spanish;
+            const locked = w.status === 'correct' || w.status === 'wrong';
+            el.answer.disabled = locked;
+            el.submit.disabled = locked;
+            el.skip.disabled = locked || w.status === 'skipped';
+            el.answer.value = w.typed;
+
+            const accepted = escapeHTML(w.answers.join(' / '));
+            if (w.status === 'correct') {
+                el.feedback.innerHTML = `<span class="text-green-700">✔ Correct! ${accepted}</span>`;
+            } else if (w.status === 'wrong') {
+                el.feedback.innerHTML = `<span class="text-red-700">✖ Wrong. Accepted: ${accepted}</span>`;
+            } else if (w.status === 'skipped') {
+                el.feedback.innerHTML = `<span class="text-gray-600">Skipped. Accepted: ${accepted}</span><div class="text-sm font-normal text-gray-500">You can still answer it.</div>`;
+            } else {
+                el.feedback.textContent = '';
+            }
+
+            el.prev.disabled = current === 0;
+            el.next.disabled = current === session.length - 1;
+            const showFinish = current === session.length - 1 || c.unanswered === 0;
+            el.finish.classList.toggle('hidden', !showFinish);
+            if (!locked) el.answer.focus({ preventScroll: true });
+        }
+
+        function goTo(i) {
+            if (i < 0 || i >= session.length) return;
+            current = i;
+            render();
+        }
+
+        function submitAnswer() {
+            const w = session[current];
+            if (w.status === 'correct' || w.status === 'wrong') return;
+            const typed = el.answer.value;
+            if (typed.trim() === '') { el.answer.focus(); return; } // nothing typed: use Skip instead
+            w.typed = typed.trim();
+            w.status = checkAnswer(typed, w.answers) ? 'correct' : 'wrong';
+            render();
+        }
+
+        function skipWord() {
+            const w = session[current];
+            if (w.status !== 'unanswered') return;
+            w.status = 'skipped';
+            w.typed = '';
+            render();
+            if (current < session.length - 1) goTo(current + 1);
+        }
+
+        function finishSession() {
+            // Anything never touched counts as skipped in the final report.
+            session.forEach(w => { if (w.status === 'unanswered') w.status = 'skipped'; });
+            const c = counts();
+            el.sumCorrect.textContent = c.correct;
+            el.sumWrong.textContent = c.wrong;
+            el.sumSkipped.textContent = c.skipped;
+            el.report.innerHTML = '';
+            const problems = session.filter(w => w.status === 'wrong' || w.status === 'skipped');
+            if (!problems.length) {
+                el.report.innerHTML = '<p class="text-center text-green-700 font-semibold">Perfect score! 🎉</p>';
+            } else {
+                const h = document.createElement('h3');
+                h.className = 'text-lg font-bold text-gray-800';
+                h.textContent = 'Words to review';
+                el.report.appendChild(h);
+                problems.forEach(w => {
+                    const wrong = w.status === 'wrong';
+                    const d = document.createElement('div');
+                    d.className = `rounded-lg border-2 p-3 ${wrong ? 'bg-red-50 border-red-300' : 'bg-gray-50 border-gray-300'}`;
+                    d.innerHTML = `
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xl font-bold text-gray-800 break-words">${escapeHTML(w.spanish)}</span>
+                            <span class="px-2 py-1 rounded-full text-xs font-bold ${wrong ? 'bg-red-600 text-white' : 'bg-gray-500 text-white'}">${wrong ? 'Wrong' : 'Skipped'}</span>
+                        </div>
+                        ${wrong ? `<div class="text-sm text-red-700 mt-1">You typed: <strong>${escapeHTML(w.typed)}</strong></div>` : ''}
+                        <div class="text-sm text-gray-700 mt-1">Accepted: <strong>${escapeHTML(w.answers.join(' / '))}</strong></div>`;
+                    el.report.appendChild(d);
+                });
+            }
+            el.game.classList.add('hidden');
+            el.summary.classList.remove('hidden');
+        }
+
+        el.submit.addEventListener('click', submitAnswer);
+        el.skip.addEventListener('click', skipWord);
+        el.prev.addEventListener('click', () => goTo(current - 1));
+        el.next.addEventListener('click', () => goTo(current + 1));
+        el.finish.addEventListener('click', finishSession);
+        $('again-btn').addEventListener('click', startSession);
+        $('back-btn').addEventListener('click', () => { el.summary.classList.add('hidden'); el.game.classList.remove('hidden'); render(); });
+        el.answer.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitAnswer(); } });
+
+        fetch(CSV_URL)
+            .then(r => { if (!r.ok) throw new Error(`Could not load ${CSV_URL} (HTTP ${r.status})`); return r.text(); })
+            .then(text => {
+                vocabulary = buildVocabulary(text);
+                if (vocabulary.length < SESSION_SIZE) throw new Error('Not enough vocabulary to start a session.');
+                el.loading.classList.add('hidden');
+                startSession();
+            })
+            .catch(err => {
+                el.loading.classList.add('hidden');
+                el.loadError.textContent = `${err.message}. If you opened this file directly, serve it over HTTP instead (see README/preview command).`;
+                el.loadError.classList.remove('hidden');
+            });
+    </script>
+</body>
+</html>
