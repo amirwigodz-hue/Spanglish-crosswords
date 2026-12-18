@@ -173,7 +173,13 @@
 
         function checkAnswer(typed, answers) {
             const t = normalize(typed);
-            return t !== '' && answers.some(a => normalize(a) === t);
+            if (t === '') return false;
+            // Verbs ("to eat") are also accepted without the leading "to ".
+            // Only "to" + whitespace is stripped, so "today"/"tomato" are untouched.
+            return answers.some(a => {
+                const n = normalize(a);
+                return n === t || (/^to\s+/.test(n) && n.replace(/^to\s+/, '') === t);
+            });
         }
 
         function pickRandom(vocab, n) {
