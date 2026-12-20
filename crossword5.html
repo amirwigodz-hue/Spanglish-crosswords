@@ -216,11 +216,17 @@
         </div>
 
         <div class="controls mt-8 flex flex-wrap justify-center gap-4">
+            <button id="reveal-word-button" class="px-8 py-3 bg-teal-600 text-white font-semibold rounded-full shadow-lg hover:bg-teal-700 focus:outline-none focus:ring-4 focus:ring-teal-500 focus:ring-opacity-50 transition transform hover:scale-105">
+                Reveal Word
+            </button>
             <button id="check-button" class="px-8 py-3 bg-indigo-600 text-white font-semibold rounded-full shadow-lg hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50 transition transform hover:scale-105">
                 Check Puzzle
             </button>
             <button id="clear-button" class="px-8 py-3 bg-red-500 text-white font-semibold rounded-full shadow-lg hover:bg-red-600 focus:outline-none focus:ring-4 focus:ring-red-400 focus:ring-opacity-50 transition transform hover:scale-105">
                 Clear Puzzle
+            </button>
+            <button id="reveal-all-button" class="px-8 py-3 bg-amber-500 text-white font-semibold rounded-full shadow-lg hover:bg-amber-600 focus:outline-none focus:ring-4 focus:ring-amber-400 focus:ring-opacity-50 transition transform hover:scale-105">
+                Reveal All Words
             </button>
         </div>
 
@@ -278,6 +284,8 @@
         const gridContainer = document.getElementById("crossword-grid");
         const checkButton = document.getElementById("check-button");
         const clearButton = document.getElementById("clear-button");
+        const revealWordButton = document.getElementById("reveal-word-button");
+        const revealAllButton = document.getElementById("reveal-all-button");
         const messageBox = document.getElementById("message-box");
         const messageTitle = document.getElementById("message-title");
         const messageContent = document.getElementById("message-content");
@@ -390,6 +398,8 @@
             gridContainer.addEventListener("keydown", handleKeyDown);
             checkButton.addEventListener("click", checkAllCells);
             clearButton.addEventListener("click", clearGrid);
+            revealWordButton.addEventListener("click", revealActiveWord);
+            revealAllButton.addEventListener("click", revealAllWords);
             messageCloseButton.addEventListener("click", hideMessage);
         }
 
@@ -922,6 +932,46 @@
             activeCol = -1;
             activeWordIndex = -1;
             showMessage("Puzzle Cleared", "All your answers have been cleared. Start fresh!");
+        }
+
+        function revealCell(row, col) {
+            const cellData = gridCellData[row][col];
+            if (!cellData || cellData.type !== "answer") return;
+            const input = gridContainer.children[row * crosswordData.gridSize.cols + col].querySelector('input');
+            if (!input) return;
+            input.value = cellData.answer;
+            cellData.value = cellData.answer;
+        }
+
+        function revealActiveWord() {
+            if (activeWordIndex < 0 || !crosswordData.words[activeWordIndex]) return;
+            const wordObj = crosswordData.words[activeWordIndex];
+            for (let i = 0; i < wordObj.english.length; i++) {
+                const coords = getAnswerCellCoords(activeWordIndex, i);
+                if (coords) revealCell(coords.row, coords.col);
+            }
+            updateCellStates();
+            clearHighlights();
+            if (activeCell && document.activeElement === activeCell) activeCell.blur();
+            activeCell = null;
+            activeRow = -1;
+            activeCol = -1;
+            activeWordIndex = -1;
+        }
+
+        function revealAllWords() {
+            for (let r = 0; r < crosswordData.gridSize.rows; r++) {
+                for (let c = 0; c < crosswordData.gridSize.cols; c++) {
+                    revealCell(r, c);
+                }
+            }
+            updateCellStates();
+            clearHighlights();
+            if (activeCell && document.activeElement === activeCell) activeCell.blur();
+            activeCell = null;
+            activeRow = -1;
+            activeCol = -1;
+            activeWordIndex = -1;
         }
 
         function showMessage(title, content) {
