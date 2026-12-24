@@ -99,7 +99,7 @@
     </div>
 
     <div class="mt-8 flex justify-center items-center gap-4 w-full max-w-2xl mx-auto">
-        <a href="crosswords.html" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-indigo-600 bg-white hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-300">
+        <a href="crossword-menu-1.html" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-indigo-600 bg-white hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-300">
             Play Crosswords
         </a>
         <a href="index.html" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-300">
@@ -119,6 +119,7 @@
         const CSV_URL = 'data/vocabulary.csv';
         const SESSION_SIZE = 20;
         const AUTO_ADVANCE_DELAY_MS = 700; // pause on a correct answer before moving on
+        const WRONG_ANSWER_DELAY_MS = 1800; // longer pause on a wrong answer, to read the translation
 
         // ---- CSV parsing -------------------------------------------------
         // Minimal RFC-4180 parser (handles quoted cells, escaped quotes, CRLF, BOM).
@@ -196,7 +197,7 @@
         let vocabulary = [];
         let session = [];   // [{spanish, answers, status, typed}]
         let current = 0;
-        let advanceTimer = null;   // pending auto-advance after a correct answer
+        let advanceTimer = null;   // pending auto-advance after a checked answer
 
         const $ = id => document.getElementById(id);
         const el = {
@@ -218,13 +219,13 @@
             advanceTimer = null;
         }
 
-        function scheduleAutoAdvance() {
+        function scheduleAutoAdvance(delayMs) {
             cancelAutoAdvance();
             advanceTimer = setTimeout(() => {
                 advanceTimer = null;
                 if (current < session.length - 1) goTo(current + 1);
                 else finishSession();
-            }, AUTO_ADVANCE_DELAY_MS);
+            }, delayMs);
         }
 
         function startSession() {
@@ -305,7 +306,8 @@
             if (typed.trim() === '') { el.answer.focus(); return; } // nothing typed: use Skip instead
             w.typed = typed.trim();
             w.status = checkAnswer(typed, w.answers) ? 'correct' : 'wrong';
-            if (w.status === 'correct') scheduleAutoAdvance(); // before render(), which reads the timer
+            // Schedule before render(), which reads the timer.
+            scheduleAutoAdvance(w.status === 'correct' ? AUTO_ADVANCE_DELAY_MS : WRONG_ANSWER_DELAY_MS);
             render();
             if (advanceTimer !== null) el.answer.focus({ preventScroll: true });
         }
