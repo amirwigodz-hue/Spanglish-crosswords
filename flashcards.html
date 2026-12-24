@@ -118,6 +118,7 @@
     <script>
         const CSV_URL = 'data/vocabulary.csv';
         const SESSION_SIZE = 20;
+        const AUTO_ADVANCE_DELAY_MS = 700; // pause on a correct answer before moving on
 
         // ---- CSV parsing -------------------------------------------------
         // Minimal RFC-4180 parser (handles quoted cells, escaped quotes, CRLF, BOM).
@@ -195,6 +196,7 @@
         let vocabulary = [];
         let session = [];   // [{spanish, answers, status, typed}]
         let current = 0;
+        let advanceTimer = null;   // pending auto-advance after a correct answer
 
         const $ = id => document.getElementById(id);
         const el = {
@@ -211,7 +213,22 @@
             return c;
         }
 
+        function cancelAutoAdvance() {
+            clearTimeout(advanceTimer);
+            advanceTimer = null;
+        }
+
+        function scheduleAutoAdvance() {
+            cancelAutoAdvance();
+            advanceTimer = setTimeout(() => {
+                advanceTimer = null;
+                if (current < session.length - 1) goTo(current + 1);
+                else finishSession();
+            }, AUTO_ADVANCE_DELAY_MS);
+        }
+
         function startSession() {
+            cancelAutoAdvance();
             session = pickRandom(vocabulary, SESSION_SIZE).map(w => ({ ...w, status: 'unanswered', typed: '' }));
             current = 0;
             el.summary.classList.add('hidden');
@@ -246,7 +263,12 @@
             el.card.className = `fc-card ${w.status} rounded-xl p-6 text-center`;
             el.spanish.textContent = w.spanish;
             const locked = w.status === 'correct' || w.status === 'wrong';
-            el.answer.disabled = locked;
+            // While auto-advancing, use readOnly rather than disabled so the input keeps
+            // focus (and mobile keyboards stay open) for the next card.
+            const advancing = advanceTimer !== null;
+            el.answer.disabled = locked && !advancing;
+            el.answer.readOnly = advancing;
+            el.answer.classList.toggle('bg-gray-100', advancing);
             el.submit.disabled = locked;
             el.skip.disabled = locked || w.status === 'skipped';
             el.answer.value = w.typed;
@@ -271,6 +293,7 @@
 
         function goTo(i) {
             if (i < 0 || i >= session.length) return;
+            cancelAutoAdvance();
             current = i;
             render();
         }
@@ -282,7 +305,9 @@
             if (typed.trim() === '') { el.answer.focus(); return; } // nothing typed: use Skip instead
             w.typed = typed.trim();
             w.status = checkAnswer(typed, w.answers) ? 'correct' : 'wrong';
+            if (w.status === 'correct') scheduleAutoAdvance(); // before render(), which reads the timer
             render();
+            if (advanceTimer !== null) el.answer.focus({ preventScroll: true });
         }
 
         function skipWord() {
@@ -295,6 +320,7 @@
         }
 
         function finishSession() {
+            cancelAutoAdvance();
             // Anything never touched counts as skipped in the final report.
             session.forEach(w => { if (w.status === 'unanswered') w.status = 'skipped'; });
             const c = counts();
@@ -336,6 +362,9 @@
         $('again-btn').addEventListener('click', startSession);
         $('back-btn').addEventListener('click', () => { el.summary.classList.add('hidden'); el.game.classList.remove('hidden'); render(); });
         el.answer.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitAnswer(); } });
+
+        // Don't let a pending advance resume if the page is restored from the back/forward cache.
+        window.addEventListener('pagehide', () => { if (advanceTimer !== null) { cancelAutoAdvance(); render(); } });
 
         fetch(CSV_URL)
             .then(r => { if (!r.ok) throw new Error(`Could not load ${CSV_URL} (HTTP ${r.status})`); return r.text(); })
