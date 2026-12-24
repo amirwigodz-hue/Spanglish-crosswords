@@ -675,4 +675,5 @@ VOCAB = {
     'hot': ['caliente'],
     'cold': ['frío'],
     'tired': ['cansado'],
+    'respond': ['responder'],
 }
