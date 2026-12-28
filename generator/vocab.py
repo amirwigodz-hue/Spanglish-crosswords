@@ -330,7 +330,7 @@ VOCAB = {
     'make': ['hacer'],
     'draw': ['dibujar'],
     'dream': ['soñar', 'sueño'],
-    'drink': ['beber'],
+    'drink': ['beber', 'tomar'],
     'eat': ['comer'],
     'enter': ['entrar'],
     'erase': ['borrar'],
@@ -706,4 +706,6 @@ VOCAB = {
     'friday': ['viernes'],
     'saturday': ['sábado'],
     'sunday': ['domingo'],
+    'incredible': ['increíble'],
+    'what': ['qué'],
 }
