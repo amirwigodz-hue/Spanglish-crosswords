@@ -624,7 +624,7 @@ cultura,culture,
 rojo,red,9
 azul,blue,
 negro,black,
-rosado,pink,22
+rosa,pink,22
 morado,purple,8
 marrón,brown,17
 caballo,horse,
@@ -719,3 +719,13 @@ fácil,easy,
 sucio,dirty,
 barato,cheap,
 fuerte,strong,
+terrible,terrible,
+buscar,to search,
+tierra,land,
+lunes,monday,
+martes,tuesday,
+miércoles,wednesday,
+jueves,thursday,
+viernes,friday,
+sábado,saturday,
+domingo,sunday,
